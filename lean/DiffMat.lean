@@ -14,5 +14,3 @@ public import DiffMat.SylowSufficient
 public import DiffMat.SylowCriterion
 public import DiffMat.Criteria
 public import DiffMat.Projection
-public import DiffMat.Edges
-public import DiffMat.Average

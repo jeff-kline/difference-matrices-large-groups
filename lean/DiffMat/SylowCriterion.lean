@@ -26,7 +26,7 @@ theorem sylow_even (P : Sylow 2 G) (hP : Nat.card P ≠ 1) : Even (Nat.card P) :
 theorem sylow_min_fac (P : Sylow 2 G) (hP : Nat.card P ≠ 1) :
     (Nat.card G).minFac = 2 := by
   have he : 2 ∣ Nat.card G :=
-    (even_iff_two_dvd.mp (sylow_even P hP)).trans (Subgroup.card_subgroup_dvd_card P)
+    (even_iff_two_dvd.mp (sylow_even P hP)).trans (Subgroup.card_subgroup_dvd_card (P : Subgroup G))
   have hone : Nat.card G ≠ 1 := by omega
   exact le_antisymm (Nat.minFac_le_of_dvd (by decide) he) (Nat.minFac_prime hone).two_le
 
