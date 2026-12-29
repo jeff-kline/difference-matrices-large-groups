@@ -9,3 +9,7 @@ public import DiffMat.Complement
 public import DiffMat.Parity
 public import DiffMat.Repetition
 public import DiffMat.Cosets
+public import DiffMat.Cyclic
+public import DiffMat.SylowSufficient
+public import DiffMat.SylowCriterion
+public import DiffMat.Criteria
