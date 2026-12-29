@@ -20,6 +20,7 @@
 - The Zenodo file `jeff-kline/difference-matrices-large-groups-v1.1.0.zip` (617440 bytes, MD5 0abe5f30c539d508b73808670c96a4f7, SHA-256 3d8261baff3ff4ce58c3fecf40f78818be072d0fa75bf8918d62d7ffa8de95ce) is byte-identical to the GitHub `zipball/v1.1.0`.
 - `make verify` and `make paper` pass on the extracted Zenodo archive, and the PDF is byte-identical to the tagged one (SHA-256 800c40189671f1e742a4ede278ff38db8e046cfdbdbd7de6b95ab5edf74cb905).
 - Site entry: [jeff-kline.github.io](https://jeff-kline.github.io/#project-difference-matrices-large-groups), commit b8f99df, deployed and read back on 29 December 2026 (UTC): the DOI link points to version 1.1.0, a revision marker links to the version history, and the blurb ends with a sentence on the Lean proofs that the author approved.
+- Hexagon deposit: [hexagon:2612.10902v1](https://hexagonmath.org/abs/2612.10902), submitted by the author on 29 December 2026 at 04:25 UTC and published at 04:43 UTC, CC BY 4.0, subject math.CO with cross-list math.GR, MSC 05B15, 05B10, 20D60. Hexagon compiled it from the seven `.tex` files in `paper/` at commit b6c0e11, unchanged. Hexagon's source download is byte-identical to the upload, and its text is identical to the living PDF apart from Hexagon's identifier stamp. Version 1.0.0 was not deposited.
 
 ## Version 1.0.0: Difference matrices of every index over large finite groups
 

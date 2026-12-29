@@ -84,6 +84,8 @@ The paper is [`paper/main.pdf`](paper/main.pdf), built from [`paper/main.tex`](p
 
 Jeffery Kline, *Difference matrices of every index over large finite groups*, version 1.1.0, 2026, [doi:10.5281/zenodo.25737881](https://doi.org/10.5281/zenodo.25737881). All versions: [doi:10.5281/zenodo.25736112](https://doi.org/10.5281/zenodo.25736112). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
+The paper is also deposited on Hexagon as [hexagon:2612.10902](https://hexagonmath.org/abs/2612.10902) under CC BY 4.0. Hexagon does not assign DOIs, so please cite the version DOI.
+
 ## License
 
-GPL-3.0-only; see [LICENSE](LICENSE).
+GPL-3.0-only; see [LICENSE](LICENSE). The paper itself (the `.tex` files and `main.pdf` in `paper/`) is also available under CC BY 4.0.
