@@ -6,7 +6,7 @@
 
 29 December 2026 (UTC). This version adds Lean 4 proofs of parts of the paper, a short section on them in the paper and in the README, and a credit to an existing formal proof of the Hall–Paige theorem. No theorem or proof in the paper changed. The title and the abstract are unchanged. The Lean code is the branch `lean` at commit 7a9e76a, merged into this version.
 
-**Prose.** The title and the abstract are those the author approved for version 1.0.0. The new and changed sentences are shown to the author before the tag, and the approval is recorded here.
+**Prose.** The title and the abstract are those the author approved for version 1.0.0. On 29 December 2026 (UTC) the author approved the coverage table and the paragraph under it, the README's two new bullets in *What is new* and *Earlier work*, the paper's section on formal verification and the new paragraph of the release notes. The detailed bullets in the README section were not approved line by line.
 
 | Gate | Status | Evidence and limits |
 |---|---|---|
