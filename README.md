@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status: version 1.0.0 admitted 2026-12-29 (UTC).** Tag [`v1.0.0`](https://github.com/jeff-kline/difference-matrices-large-groups/releases/tag/v1.0.0), version DOI [10.5281/zenodo.25736113](https://doi.org/10.5281/zenodo.25736113), all versions [10.5281/zenodo.25736112](https://doi.org/10.5281/zenodo.25736112). The proofs were checked by process-separated AI reviews; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Review record](audit/README.md) · [Release record](ADMISSION.md)
+**Status: version 1.0.0 admitted 2026-12-29 (UTC). Version 1.1.0, which adds proofs in Lean 4 of parts of the paper, is a release candidate and is not yet admitted.** Tag [`v1.0.0`](https://github.com/jeff-kline/difference-matrices-large-groups/releases/tag/v1.0.0), version DOI [10.5281/zenodo.25736113](https://doi.org/10.5281/zenodo.25736113), all versions [10.5281/zenodo.25736112](https://doi.org/10.5281/zenodo.25736112). The proofs were checked by process-separated AI reviews; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Review record](audit/README.md) · [Release record](ADMISSION.md)
 
 Write $k$ elements of a finite group $G$ in each column of an array, and for each pair of rows record the quotient of the two entries in every column. The array is a difference matrix of index $t$ if every pair of rows gives every group element exactly $t$ times. With three rows and $t=1$, existence is the Hall–Paige problem, posed in 1955 and since solved: such an array exists exactly when the Sylow $2$-subgroups of $G$ are trivial or noncyclic.
 
@@ -22,6 +22,7 @@ For three rows and index one, existence is the Hall–Paige theorem ([Wilcox](ht
 - **Every index (Theorem 1).** A difference matrix of index $t$ exists exactly when $t$ is even or $G$ satisfies the Hall–Paige condition. With columns distinct up to common right multiplication, this holds for every $0\le t\le n^{k-2}$. For $0<t<n^{k-2}$, whenever such sets of column classes exist, the logarithm of their number is determined with error $o(n\min(t,n^{k-2}-t))$.
 - **Unequal frequencies (Theorems 2 and 3).** The quotient frequencies may differ from one label to another. For compatible demands (equal totals and consistent sums in the abelianization), there are two results. If in each part the frequencies are close on average to one positive integer, a multiset of columns realizes them, and the columns can be made distinct when no frequency is too large. If a single choice of fractional column weights, bounded away from 0 and 1, meets all of them, distinct columns realize them once $n^{k-2}$ is large, even for a fixed group with many rows. The second case uses four-column exchanges and no absorption.
 - **Latin squares (Sections 12 and 13).** For each large order one explicit Latin square attains the maximum number of $t$-plexes on the logarithmic scale, for every $t$. For even cyclic groups, families of mutually nearly orthogonal cyclic Latin squares of any fixed size exist at every large even order.
+- **Formal verification.** Lemma 6, Corollary 5 with Theorem 4 as an assumption, and parts of Theorem 1 are formalized in Lean 4. Theorem 4, the main existence step, is not. See [Formal verification](#formal-verification).
 
 Not new: necessity of the parity condition, for all groups, is due to [Drake](https://doi.org/10.4153/CJM-1979-062-1) (Theorem 1.10). For groups satisfying the Hall–Paige condition, existence at every index follows directly from index one (Section 2). The absorption strategy follows Müyesser and Pokrovskiy. For fixed $k\ge8$ and indices that pass the parity test, when $t$ and $n^{k-2}-t$ are both at least $C_kn^5(\log n)^6$ for a suitable constant $C_k$, existence and sharper counts follow from Kuperberg, Lovett and Peled. Novelty is claimed only relative to the sources searched; see [the prior-work record](audit/P1-SEARCH-LOG.md).
 
@@ -30,11 +31,42 @@ Not new: necessity of the parity condition, for all groups, is due to [Drake](ht
 - **More rows.** [Evans](https://combinatorialpress.com/article/jcmcc/Volume%201/vol-001-paper%206.pdf) relates difference matrices to sets of orthogonal orthomorphisms. Results for four rows include [noncyclic abelian](https://doi.org/10.1016/j.disc.2015.10.028), [cyclic](https://doi.org/10.1016/j.disc.2022.113122), [generalized dihedral](https://doi.org/10.1002/jcd.21825) and [nilpotent](https://doi.org/10.1007/s10623-024-01540-5) groups, and they apply to individual groups rather than only to large ones.
 - **Necessity.** [Drake](https://doi.org/10.4153/CJM-1979-062-1), Theorem 1.10, proved that the parity condition is necessary, already for three rows.
 - **Three rows.** [Müyesser and Pokrovskiy](https://doi.org/10.1007/s00222-025-01328-x) treat random subsets of a group. [Kline](https://doi.org/10.5281/zenodo.25734231) allows larger deletions from the three lists, with a local bound on forbidden cells. [Eberhard, Manners and Mrazović](https://doi.org/10.1016/j.aim.2022.108423) give much finer counts for full tables.
+- **Formal proofs.** AxiomMath's [CFSG-applications](https://github.com/AxiomMath/CFSG-applications) contains a Lean 4 proof of the Hall–Paige theorem for every finite group. That is the case of three rows and index one, with no condition on the order. The Lean files here do not use it.
 - **General existence and counting.** [Kuperberg, Lovett and Peled](https://arxiv.org/abs/1302.4295), Theorems 2.4 and 2.5, cover large uniform indices. Section 13 of the paper gives the exact range; it does not include index one.
 - **Counts for a fixed cyclic group.** [Montgomery](https://arxiv.org/abs/1607.08904) counts arrays as the index grows, allowing repeated columns.
 - **Plexes.** [Glebov and Luria](https://arxiv.org/abs/1506.00983) determine the extremal count for $t=1$ on the logarithmic scale; [Luria](https://mathoverflow.net/questions/194467/) asked about dense plexes.
 
 Sections 2 and 13 of the paper give the comparison in full.
+
+## Formal verification
+
+The Lean 4 proofs are in [`lean/`](lean/) and use the library Mathlib. The CI build compiles every Lean file there. The files contain no `sorry` (Lean's marker for a missing proof), and the [axiom report](evidence/lean-axioms.txt) for 106 listed declarations shows no axioms beyond Lean's three standard ones, `propext`, `Classical.choice` and `Quot.sound`.
+
+| Result | Proof in the paper | Formalized in Lean 4 |
+|---|---|---|
+| Lemma 6 (balancing the column weights) | yes | yes |
+| Corollary 5 (index one and extension) | yes | yes, assuming Theorem 4 |
+| Theorem 1 (every index) | yes | partial: necessity, the endpoints and, assuming Theorem 4, part of existence (see below) |
+| Theorem 4 (matching lists) | yes | partial: Lemma 6, one step of the proof (see below) |
+| Theorems 10 and 14; Corollary 13 | yes | partial: Lemma 6, one step of each proof (see below) |
+| Corollary 12 (dense indices) | yes | partial: necessity (see below) |
+| Theorems 2 and 3; Lemmas 7, 8, 9 and 11; Corollary 15 | yes | no |
+
+Lean does not prove Theorem 4, on which existence at index one rests, or the logarithmic counts. Their proofs use absorption, random choices and entropy estimates. Formalizing them was outside the budget for this release.
+
+The [review record](audit/README.md) identifies which proofs the AI examiners checked. No independent human expert has examined them.
+
+Below, $n=|G|$ and $k=m+2$ is the number of rows, so $n^{k-2}$ is `Fintype.card G ^ m`. All names are in the namespace `DiffMat`.
+
+- **How Theorem 4 enters.** `ListPrinciple b B` says that every compatible family of lists of one common size, at least $n-b$, has a perfect matching that avoids the set $B$ of forbidden columns. It is a hypothesis of the theorems that need it. Theorem 4 says that it holds for large $n$ when $b\le\varepsilon_kn$ and $B$ meets the local bound.
+- **Lemma 6.** `balance_lists` gives the weights, with degree $n$, codegree at most 2 and relative error at most $2h\theta/(1-2h\theta)$, where the paper writes $O(h\theta)$. It holds at every order. `paper_epsilon` checks that the paper's $\varepsilon_k$ satisfies its numerical condition. The proof inverts the correction by finite-dimensional linear algebra instead of the paper's convergent series.
+- **The Hall–Paige condition.** `hall_paige_iff`: for every finite group, the Sylow $2$-subgroups are trivial or noncyclic exactly when the product of the images of all group elements in the abelianization is the identity.
+- **Corollary 5, assuming Theorem 4.** `index_one_sylow` is the criterion and `extend_partial` the extension of partial arrays. The necessity half of the criterion needs no assumption. The existence half applies Theorem 4 directly to full lists.
+- **Theorem 1, with no assumption.** `parity_necessary` and `capacity` give both necessary conditions, at every order. `count_zero`, `count_full` and `count_symmetry` give one solution at each endpoint and $Z_t=Z_{n^{k-2}-t}$. `simple_spectrum` obtains every $0\le t\le n^{k-2}$ from one index-one array.
+- **Theorem 1, assuming Theorem 4.** `simple_sylow`: if $G$ satisfies the Hall–Paige condition, arrays with distinct column classes exist exactly for $0\le t\le n^{k-2}$. `repeated_sylow`: with repeated columns allowed, index $t$ exists exactly when $t$ is even or $G$ satisfies the condition; this assumes Theorem 4 also for the product of $G$ with a group of order two. `small_even_projection`: for $n$ even, distinct column classes at every even index below $k$, and at the complementary indices.
+- **Latin squares.** `latin`, `orthogonal` and `orthomorphisms` turn an index-one array into $k-1$ mutually orthogonal Latin squares and into $k-2$ orthomorphisms of the kind described in Section 13.
+- **Theorems 4, 10 and 14, Corollaries 12 and 13.** The proofs of Theorems 4, 10 and 14 and Corollary 13 use Lemma 6 or the linear inverse in it, which is `correction_bijective`. For Corollary 12, Lean proves only that the parity and capacity conditions are necessary.
+- **Not formalized:** Theorem 4 beyond Lemma 6; existence with distinct column classes at the remaining even indices for groups that fail the Hall–Paige condition; every logarithmic count; Theorems 2 and 3; Lemmas 7, 8, 9 and 11; and Corollary 15.
 
 ## What the theorems do not say
 
@@ -48,7 +80,7 @@ Three fresh Codex examiners each attacked the statements and then read one part 
 
 ## Paper
 
-The paper is [`paper/main.pdf`](paper/main.pdf), built from [`paper/main.tex`](paper/main.tex) with `make paper`. [VERIFICATION.md](VERIFICATION.md) gives the build and the recorded hash.
+The paper is [`paper/main.pdf`](paper/main.pdf), built from [`paper/main.tex`](paper/main.tex) with `make paper`. [VERIFICATION.md](VERIFICATION.md) gives the build and the recorded hash. `make lean` builds the Lean files and compares the axiom report.
 
 ## Citation
 

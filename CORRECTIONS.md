@@ -6,7 +6,8 @@ After publication, report a correction through the repository issue tracker and 
 
 ## Versions
 
-- 1.0.0: release candidate prepared 29 December 2026. This version has not been released or archived.
+- 1.1.0: release candidate prepared 29 December 2026. It adds Lean 4 proofs of parts of the paper and a credit to an existing formal proof of the Hall–Paige theorem. No theorem or proof in the paper changed.
+- 1.0.0: released and archived 29 December 2026 (UTC), [doi:10.5281/zenodo.25736113](https://doi.org/10.5281/zenodo.25736113). The tagged file still called this version an unreleased candidate; that line was out of date.
 
 Corrections made before the first release are listed in the [review record](audit/README.md).
 
