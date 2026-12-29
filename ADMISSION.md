@@ -19,7 +19,7 @@
 - Zenodo record 25737881: version DOI [10.5281/zenodo.25737881](https://doi.org/10.5281/zenodo.25737881), registered 03:50 UTC, all versions [10.5281/zenodo.25736112](https://doi.org/10.5281/zenodo.25736112). Title, creator, version v1.1.0, date, license GPL-3.0 and concept record match, and the version DOI resolves.
 - The Zenodo file `jeff-kline/difference-matrices-large-groups-v1.1.0.zip` (617440 bytes, MD5 0abe5f30c539d508b73808670c96a4f7, SHA-256 3d8261baff3ff4ce58c3fecf40f78818be072d0fa75bf8918d62d7ffa8de95ce) is byte-identical to the GitHub `zipball/v1.1.0`.
 - `make verify` and `make paper` pass on the extracted Zenodo archive, and the PDF is byte-identical to the tagged one (SHA-256 800c40189671f1e742a4ede278ff38db8e046cfdbdbd7de6b95ab5edf74cb905).
-- Site entry: not yet updated for version 1.1.0.
+- Site entry: [jeff-kline.github.io](https://jeff-kline.github.io/#project-difference-matrices-large-groups), commit b8f99df, deployed and read back on 29 December 2026 (UTC): the DOI link points to version 1.1.0, a revision marker links to the version history, and the blurb ends with a sentence on the Lean proofs that the author approved.
 
 ## Version 1.0.0: Difference matrices of every index over large finite groups
 
