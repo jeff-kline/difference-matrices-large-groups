@@ -62,6 +62,7 @@ import DiffMat
 #print axioms DiffMat.pair_degree
 #print axioms DiffMat.pair_product
 #print axioms DiffMat.pair_uniform
+#print axioms DiffMat.paper_epsilon
 #print axioms DiffMat.parity_necessary
 #print axioms DiffMat.partial_simple
 #print axioms DiffMat.parts_one

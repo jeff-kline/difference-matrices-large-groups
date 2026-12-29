@@ -192,7 +192,7 @@ theorem avg_coordinate {y : Demand m G} (hy : Balanced y) (e f : Edge m) (x : G)
     unfold avg
     simp only [he, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, star_size]
     exact mul_div_cancel_left₀ _ (degree_pos m G).ne'
-  · rw [ite_eq_right h, zero_add, avg_other e f h.symm, hy f, bar]
+  · rw [ite_eq_right h, zero_add, avg_other e f (Ne.symm h), hy f, bar]
 
 theorem avg_restore {y : Demand m G} (hy : Balanced y) : avg (restore y) = y := by
   funext e x
@@ -395,7 +395,7 @@ theorem correction_bijective (hU : Allowed L U) (hl : LossBound L U θ)
     have he := h e x
     rw [zero_div, abs_nonpos_iff] at he
     exact he
-  exact ⟨hi, (LinearMap.injective_iff_surjective (corrected hU)).mp hi⟩
+  exact ⟨hi, LinearMap.injective_iff_surjective.mp hi⟩
 
 end
 end DiffMat
@@ -520,6 +520,7 @@ theorem balance {s : ℕ} (hs : ∀ e, Nat.card (L e) = s)
     linarith
   refine ⟨fun c => scale m G * a c, ?_, ?_, ?_, ?_, ?_⟩
   · intro c hc
+    change scale m G * a c = 0
     rw [hz c hc, mul_zero]
   · intro c hc
     exact mul_pos hsc (by linarith [(abs_lt.mp (hb c hc)).1])
@@ -561,6 +562,7 @@ def LocalBan (B : Set (Col m G)) (β : ℝ) : Prop :=
 def otherLoss (L : Lists m G) (e f : Edge m) (c : Col m G) : ℝ :=
   if f = e then 0 else 1 - target L f (edgeLabel f c)
 
+omit [Fintype G] in
 theorem missing_le (L : Lists m G) (B : Set (Col m G)) (e : Edge m) (c : Col m G)
     (hc : edgeLabel e c ∈ L e) :
     missing (available L B) c ≤ banned B c + ∑ f, otherLoss L e f c := by
@@ -598,8 +600,11 @@ theorem avg_other_loss {s : ℕ} (hs : ∀ e, Nat.card (L e) = s)
       unfold target
       rw [← Finset.sum_filter]
       simp only [Finset.sum_const, nsmul_eq_mul, mul_one, hcard]
-    simp only [otherLoss, ite_eq_right h, sub_zero]
-    rw [avg_sub, avg_const, avg_other e f h.symm, he]
+    have hf : otherLoss L e f = fun c => 1 - target L f (edgeLabel f c) := by
+      funext c
+      exact ite_eq_right h
+    rw [hf, ite_eq_right h, sub_zero]
+    rw [avg_sub, avg_const, avg_other e f (Ne.symm h), he]
 
 theorem loss_from_bans {s : ℕ} (hs : ∀ e, Nat.card (L e) = s) (hb : LocalBan B β) :
     LossBound L (available L B) ((parts m - 1) * (1 - s / (Fintype.card G : ℝ)) + β) := by
@@ -657,6 +662,23 @@ theorem loss_small {n s : ℕ} (hn : 0 < n) (hs : s ≤ n)
         (show 1 - (s : ℝ) / n ≤ 2 * ε by linarith) (sub_nonneg.mpr hp)
       linarith
     have hd := mul_le_mul_of_nonneg_left h (show 0 ≤ 2 * parts m by positivity)
+    linarith
+
+/-- The paper's ε = 1/(10⁴(H+h³)) satisfies the numerical condition for
+any nonnegative H. Here h counts the oriented representatives of row pairs. -/
+theorem paper_epsilon (m : ℕ) {H : ℝ} (hH : 0 ≤ H) :
+    0 ≤ 1 / (10 ^ 4 * (H + parts m ^ 3)) ∧
+    16 * parts m ^ 2 * (1 / (10 ^ 4 * (H + parts m ^ 3))) < 1 := by
+  have hp := parts_one m
+  have hpos : 0 < parts m := by linarith
+  have hsq : 0 < parts m ^ 2 := by positivity
+  have hcube : parts m ^ 2 ≤ parts m ^ 3 := by
+    rw [show parts m ^ 3 = parts m ^ 2 * parts m from pow_succ _ 2]
+    exact le_mul_of_one_le_right hsq.le hp
+  constructor
+  · positivity
+  · rw [← mul_div_assoc]
+    apply (div_lt_iff₀ (by positivity)).mpr
     linarith
 
 /-- Lemma 6. The numerical smallness assumption is weaker than the paper's
