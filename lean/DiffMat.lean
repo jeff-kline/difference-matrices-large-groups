@@ -6,3 +6,6 @@ public import DiffMat.Completion
 public import DiffMat.Latin
 public import DiffMat.Incidence
 public import DiffMat.Complement
+public import DiffMat.Parity
+public import DiffMat.Repetition
+public import DiffMat.Cosets

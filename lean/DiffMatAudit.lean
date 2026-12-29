@@ -5,10 +5,12 @@ import DiffMat
 #print axioms DiffMat.charge
 #print axioms DiffMat.charge_abelianization
 #print axioms DiffMat.complement_index
+#print axioms DiffMat.copies_index
 #print axioms DiffMat.count_full
 #print axioms DiffMat.count_symmetry
 #print axioms DiffMat.count_zero
 #print axioms DiffMat.empty_index
+#print axioms DiffMat.exists_index
 #print axioms DiffMat.extend_partial
 #print axioms DiffMat.fiber_count
 #print axioms DiffMat.full_index
@@ -31,7 +33,14 @@ import DiffMat
 #print axioms DiffMat.orthomorphisms
 #print axioms DiffMat.pair_product
 #print axioms DiffMat.partial_simple
+#print axioms DiffMat.product_cosets
+#print axioms DiffMat.product_even_factors
+#print axioms DiffMat.product_power
+#print axioms DiffMat.product_square
+#print axioms DiffMat.product_trivial_of_odd
+#print axioms DiffMat.project_one
 #print axioms DiffMat.read_norm
+#print axioms DiffMat.repeated_spectrum
 #print axioms DiffMat.residual_coherent
 #print axioms DiffMat.residual_compatible
 #print axioms DiffMat.residual_product
