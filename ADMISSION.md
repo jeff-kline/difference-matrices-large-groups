@@ -12,4 +12,4 @@
 
 **Prose.** The author approved the title and the abstract, which is also the README introduction, on 28 December 2026 (local time), in a dated entry kept with the release workspace. The other sections have not been approved line by line.
 
-The primary object is a proof. The release has no numerical experiment or computer certificate. The repository is private to the author.
+The primary object is a proof. The release has no numerical experiment or computer certificate. The repository has been public since 29 December 2026 (UTC). There is no tag, release or DOI yet.
