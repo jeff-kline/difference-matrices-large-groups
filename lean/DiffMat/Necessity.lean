@@ -37,8 +37,8 @@ theorem shift_card (m : ℕ) (G : Type u) [Fintype G] :
 theorem capacity {t : ℕ} (hM : HasIndex M t) (hs : Simple M) :
     t ≤ Fintype.card G ^ m := by
   classical
-  letI : Finite C := hM.1
-  letI := Fintype.ofFinite C
+  let : Finite C := hM.1
+  let := Fintype.ofFinite C
   have h := Fintype.card_le_of_injective (fun c => normCol (M c)) hs
   change Fintype.card C ≤ Fintype.card (Shift m G × G) at h
   rw [index_size hM, Nat.mul_comm, Fintype.card_prod, shift_card] at h
@@ -66,8 +66,8 @@ theorem charge {t : ℕ} (hm : 0 < m) (hM : HasIndex M t)
     {A : Type*} [CommGroup A] (π : G →* A) :
     (∏ x : G, π x) ^ t = 1 := by
   classical
-  letI : Finite C := hM.1
-  letI := Fintype.ofFinite C
+  let : Finite C := hM.1
+  let := Fintype.ofFinite C
   let i : Row m := some (some ⟨0, hm⟩)
   let j : Row m := some none
   let k : Row m := none

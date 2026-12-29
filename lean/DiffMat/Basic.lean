@@ -49,8 +49,8 @@ theorem normCol_eq_iff (c d : Row m → G) :
 theorem one_label_bijective (hM : HasIndex M 1) (i j : Row m) (hij : i ≠ j) :
     Function.Bijective (fun c => label (M c) i j) := by
   classical
-  letI : Finite C := hM.1
-  letI := Fintype.ofFinite C
+  let : Finite C := hM.1
+  let := Fintype.ofFinite C
   have hu (g : G) : ∃ c : C, label (M c) i j = g ∧
       ∀ d : C, label (M d) i j = g → d = c := by
     have h := hM.2 i j hij g
@@ -69,7 +69,7 @@ theorem one_label_bijective (hM : HasIndex M 1) (i j : Row m) (hij : i ≠ j) :
 theorem index_transport {D : Type w} {N : D → Row m → G} {t : ℕ}
     (hM : HasIndex M t) (e : C ≃ D) (he : ∀ c, N (e c) = readCol (normCol (M c))) :
     HasIndex N t := by
-  letI : Finite C := hM.1
+  let : Finite C := hM.1
   refine ⟨Finite.of_surjective e e.surjective, ?_⟩
   intro i j hij g
   have h (c : C) : label (M c) i j = g ↔ label (N (e c)) i j = g := by

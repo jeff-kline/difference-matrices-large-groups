@@ -33,7 +33,8 @@ theorem shift_partition (hM : HasIndex M 1) :
   · rintro ⟨a, c⟩ ⟨b, d⟩ h
     change normCol (shifted a (M c)) = normCol (shifted b (M d)) at h
     rw [norm_shift, norm_shift] at h
-    have hcd : c = d := hp.1 (congrArg Prod.snd h)
+    have hsnd := congrArg Prod.snd h
+    have hcd : c = d := hp.1 hsnd
     subst d
     have hab : a = b := by
       funext i
@@ -73,12 +74,14 @@ theorem shifted_bijective (hM : HasIndex M 1) (a : Shift m G)
 /-- Section 2. Every subfamily of blocks is simple and has the claimed index. -/
 theorem blocks_correct (hM : HasIndex M 1) (S : Finset (Shift m G)) :
     Simple (blocks M S) ∧ HasIndex (blocks M S) S.card := by
-  letI : Finite C := hM.1
+  let : Finite C := hM.1
   constructor
   · intro p q h
     have eq : (p.1.val, p.2) = (q.1.val, q.2) :=
       (shift_partition hM).1 h
-    exact Prod.ext (Subtype.ext (congrArg Prod.fst eq)) (congrArg Prod.snd eq)
+    have hfst := congrArg Prod.fst eq
+    have hsnd := congrArg Prod.snd eq
+    exact Prod.ext (Subtype.ext hfst) hsnd
   refine ⟨inferInstance, ?_⟩
   intro i j hij g
   let F := {p : ↥S × C // label (blocks M S p) i j = g}
