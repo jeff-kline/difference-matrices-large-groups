@@ -6,13 +6,13 @@
 
 29 December 2026 (UTC). This version adds Lean 4 proofs of parts of the paper, a short section on them in the paper and in the README, and a credit to an existing formal proof of the Hall–Paige theorem. No theorem or proof in the paper changed. The title and the abstract are unchanged. The Lean code is the branch `lean` at commit 7a9e76a, merged into this version.
 
-**Prose.** @PROSE@
+**Prose.** The title and the abstract are those the author approved for version 1.0.0. The new and changed sentences are shown to the author before the tag, and the approval is recorded here.
 
 | Gate | Status | Evidence and limits |
 |---|---|---|
 | P1 · Prior work and credit | PASS, bounded | [Rescan](audit/P1-RESCAN-v1.1.md), 29 December 2026. It found AxiomMath's Lean proof of the Hall–Paige theorem, now credited. The version makes no new claim of priority. |
-| A1 · Claims and evidence | @A1@ | @A1TEXT@ |
-| R1 · Reproduction and archive | @R1@ | CI run [52440332744](https://github.com/jeff-kline/difference-matrices-large-groups/actions/runs/52440332744) on 7a9e76a passed; its axiom report is [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt). @R1TEXT@ |
+| A1 · Claims and evidence | PASS, AI-reviewed | A fresh Codex examiner compared the Lean definitions and statements, and every passage about Lean, with the Lean source and the paper: [first pass](audit/reviews/lean-fidelity-codex-statements.md), [report](audit/reviews/lean-fidelity-codex.md). It found no defect in the statements it examined and four faults of wording, all corrected. It did not audit every formal proof line by line; the Lean kernel checks those. Theorems 3 and 4 enter the formal results as assumptions. The README table gives `yes` only for Lemma 6 and, assuming Theorem 4, Corollary 5. |
+| R1 · Reproduction and archive | PENDING the tag | CI run [52440332744](https://github.com/jeff-kline/difference-matrices-large-groups/actions/runs/52440332744) on 7a9e76a passed; its axiom report is [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt). The released commit changes only the version number in `lean/`; its own CI run is required before the tag. `make verify` and `make paper` pass on a clean extraction of the candidate, and the rebuilt PDF is byte-identical to the committed one. The archive is checked after the tag. |
 
 ## Version 1.0.0: Difference matrices of every index over large finite groups
 

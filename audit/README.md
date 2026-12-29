@@ -10,6 +10,8 @@ This folder holds the reviews that bear on the paper. All of them are process-se
 | [`reviews/codex-end-to-end.md`](reviews/codex-end-to-end.md) | one further fresh Codex examiner (model and effort inherited, not recorded) | the whole proof in dependency order, joins included, and the supplementary applications granted the cited sources | no unsupported step found; three clarifications requested | all three made |
 | [`reviews/codex-claims-final.md`](reviews/codex-claims-final.md) | fresh Codex examiner | claims and credits in the paper, README and records, at commit 0fc5f7d; not proofs | PARTIAL: three required fixes and some optional ones | all applied afterwards |
 | [`inputs/exchange/claude-replies-excerpt.md`](inputs/exchange/claude-replies-excerpt.md) | Claude, informed collaborator | short checks of single steps; in reply 001 the merger, for four rows and full lists | no break found; several repairs suggested | see the replies. These are a collaborator's checks, not examinations |
+| [`reviews/lean-fidelity-codex-statements.md`](reviews/lean-fidelity-codex-statements.md) and [`reviews/lean-fidelity-codex.md`](reviews/lean-fidelity-codex.md) | fresh Codex examiner | version 1.1.0: the Lean definitions and statements against the paper, and the draft's passages about Lean at commit b6b14e0 | no defect in the statements examined; four faults of wording | all four corrected |
+| [`reviews/lean-fidelity-codex-coordinator.md`](reviews/lean-fidelity-codex-coordinator.md) | Codex, who wrote the Lean files | the same draft, as an internal check | agrees with the four findings | see above |
 
 The three section examiners read their assigned parts of the earlier text in [`inputs/reviewed-source-first/`](inputs/reviewed-source-first/). Two of them rechecked selected revised passages, as recorded in `index-delta.md` and `count-delta.md`. The end-to-end examiner read the revised text in [`inputs/reviewed-source/`](inputs/reviewed-source/). The theorem numbers of the revised text agree with the paper. Section numbers in the paper are higher by one, because an introduction was added.
 
@@ -19,6 +21,10 @@ The three section examiners read their assigned parts of the earlier text in [`i
 
 - The passages written or changed after the end-to-end reading, listed next. They had a claims check only, not a proof check; Codex, as a collaborator, also checked the translation argument.
 - The bibliography and priority.
+
+## Lean files (version 1.1.0)
+
+Codex wrote the Lean files. Claude compared the statements of each round with the paper and ran the builds on GitHub; those are a collaborator's checks. The fresh examiner read the main statements and selected proofs, and did not rebuild anything.
 
 ## Changes after the end-to-end reading
 
