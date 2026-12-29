@@ -19,4 +19,4 @@ The primary object is a proof. The release has no numerical experiment or comput
 - Zenodo record 25736113: version DOI [10.5281/zenodo.25736113](https://doi.org/10.5281/zenodo.25736113), all versions [10.5281/zenodo.25736112](https://doi.org/10.5281/zenodo.25736112). Title, creator, version v1.0.0, date, license GPL-3.0 and status match, and both DOIs resolve. DataCite registered the version DOI at 02:24 UTC.
 - The Zenodo file `jeff-kline/difference-matrices-large-groups-v1.0.0.zip` (534881 bytes, MD5 6be197a1e1d48c775862f371dc5b7cd5, SHA-256 390b3422f4272f81e8486ee4db0f5203ef2dd46f1ee84341d7d027c7bf5669ab) is byte-identical to the GitHub `zipball/v1.0.0`, downloaded after the release.
 - `make verify` and `make paper` pass on the extracted Zenodo archive, and the PDF is byte-identical to the tagged one (SHA-256 f638f5485fdcc247904f371dd96c51726d80624791c9a5bad0fd1b164f094453).
-- Site entry: not yet made.
+- Site entry: published on [jeff-kline.github.io](https://jeff-kline.github.io/) on 28 December 2026 (local time), with the version DOI.
