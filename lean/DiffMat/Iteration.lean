@@ -99,7 +99,15 @@ theorem banned_sum {S : Set (Col m G)} {s : ℕ}
   intro c _
   by_cases hp : c.val ∈ S <;> simp [banned, hp]
 
+theorem avg_equiv {X : Type*} [Fintype X] (w : Col m G → ℝ)
+    (e : Edge m) (x : G) (a : Star e x ≃ X) (v : X → ℝ)
+    (h : ∀ c : Star e x, w c.val = v (a c)) :
+    avg w e x = (∑ i, v i) / degree m G := by
+  unfold avg
+  rw [Fintype.sum_equiv a (fun c => w c.val) v h]
+
 variable [Fintype K]
+
 
 /-- Ban all lifts of all previously used normalized columns. -/
 def liftBan (K : Type v) (S : Set (Col m G)) : Set (Col m (G × K)) :=
@@ -110,14 +118,8 @@ theorem lift_ban_fraction {S : Set (Col m G)} {s : ℕ}
     avg (banned (liftBan K S)) e (x, y) = s / degree m G := by
   have hd : degree m (G × K) = degree m G * degree m K := by
     rw [degree, degree, degree, Fintype.card_prod, Nat.cast_mul, mul_pow]
-  rw [avg, hd]
-  refine Eq.trans (b := (∑ p : Star e x × Star e y, banned S p.1.val) /
-    (degree m G * degree m K)) ?_ ?_
-  · congr 1
-    apply Fintype.sum_equiv (splitStar e x y)
-    intro c
-    rfl
-  rw [Fintype.sum_prod_type]
+  rw [avg_equiv (banned (liftBan K S)) e (x, y) (splitStar e x y) (fun p => banned S p.1.val) (fun _ => rfl),
+    Fintype.sum_prod_type, hd]
   simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, star_size,
     ← Finset.mul_sum, banned_sum hS]
   rw [mul_comm (degree m K), mul_div_mul_right _ _ (degree_pos m K).ne']

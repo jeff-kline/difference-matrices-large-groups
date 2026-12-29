@@ -3,6 +3,7 @@ import DiffMat
 #print axioms DiffMat.all_simple_indices
 #print axioms DiffMat.avg_const
 #print axioms DiffMat.avg_coordinate
+#print axioms DiffMat.avg_equiv
 #print axioms DiffMat.avg_other
 #print axioms DiffMat.avg_other_loss
 #print axioms DiffMat.avg_restore
