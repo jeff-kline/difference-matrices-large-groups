@@ -58,6 +58,7 @@ theorem uniform_fibers (i j : Row m) (hij : i ≠ j) (x y : G) :
         simp only [b, inv_inv] at h
         exact h) }
 
+omit [Group G] in
 theorem fiber_count {C : Type v} [Fintype C] [Fintype G] (f : C → G)
     (h : ∀ x y, Nat.card {c // f c = x} = Nat.card {c // f c = y}) (g : G) :
     Fintype.card C = Fintype.card G * Nat.card {c // f c = g} := by

@@ -38,6 +38,7 @@ theorem orthogonal (hM : HasIndex M 1) (i j : Option (Fin m)) (hij : i ≠ j) :
     obtain ⟨hi, hj⟩ := Prod.mk.inj e
     have hcd : c = d := by
       apply hb.1
+      change label (M c) (some i) (some j) = label (M d) (some i) (some j)
       rw [← square_ratio M i j c g, ← square_ratio M i j d h, hi, hj]
     subst d
     exact Prod.ext rfl (((latin hM i).1 c).1 hi)
