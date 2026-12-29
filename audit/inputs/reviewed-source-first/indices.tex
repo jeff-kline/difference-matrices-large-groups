@@ -1,0 +1,66 @@
+\section{Counting at every index}\label{indices}
+\begin{proof}[Proof of Theorem~\ref{all}]
+Necessity follows from capacity and the triangle test in Corollary~\ref{dm}. Taking all columns realizes $d_0$, so complementation preserves admissibility and exchanges $t$ with $d_0-t$. We may assume $1\le t\le d_0/2$. We first prove the small-index estimate, where a binomial entropy estimate alone would miss a term of order $nt$ or larger.
+
+\head{Small indices, $t\le L^{10}$}
+Replace every tagged label by $t$ distinct copies, called clones. A lifted column chooses one clone of each of its labels. Put $m=nt$ and $D_*=d_0t^{h-1}$. Each clone has degree $D_*$, and two clones in distinct parts have codegree $D_*/m$. A matching on all clones is called simple in projection if no two of its columns project to the same normalized column. Each simple solution has exactly $(t!)^{hn}$ such lifts, by assigning the $t$ incident columns at every label bijectively to its clones. We claim
+\begin{equation}\label{clonecount}
+ \log\big(Z_t(t!)^{hn}\big)=m(\log D_*-(h-1))+o(m).
+\end{equation}
+
+The upper bound is the priority argument of Section~\ref{entropy}, with mass $1/D_*$ at each lifted column. Indeed even when the distribution is restricted to simple projections, exposure is bounded by allowing all available lifted columns. The exceptional mass averaged over vertices is $O(h^2/m)$ by the two-clone codegree. The same integral gives $-(h-1)m+o(m)$, and the negative log masses sum to $m\log D_*$.
+
+\head{One reserved clone per auxiliary label}
+Build $B$ as in Sections~\ref{merge}--\ref{pool} on the original full label sets without bans. This construction required no compatibility of the full sets. Reserve just one clone of each label in $B$. Outside these reserved clones forbid any lifted column whose projection contains at least two labels of $B$, and during the greedy process forbid each projection already used.
+
+We record why the last $T$ tuples can still be absorbed. Lemma~\ref{supply} applies even to inputs which repeat actual labels on different clones. Each prescribed input entry lies in its own column. The proof compares new positions with inputs and one another, never requiring distinctness between two fixed input positions. The image identities are unchanged and the number of prescriptions is bounded by the same $2n^{3h}$. At each operation forbid all starting labels and all earlier holes at new positions as in Section~\ref{pool}. The new vertices use reserved clones. Intermediate outputs also use those reserved clones when subsequently consumed. Thus each merger column contains at least $h-1$ reserved hole positions. Two such columns projecting identically would share at least $h-2\ge1$ of these positions, impossible since each hole is used once. The final matching of the remainder of $B$ uses no hole and has distinct projections. None of its columns or the merger columns can coincide with any greedy projection by the two-label prohibition. A starting clone whose base label lies in $B$ causes no conflict.
+
+\head{Tracking the lifted greedy process}
+Let $M=m-|B|/h$ be the retained part size. On the full clone space, conditional averaging and the inverse of Lemma~\ref{balance} are unchanged with denominator $D_*$, since two parts are independent uniform on their $m$ clones. At a retained clone the fraction lost from removing the reserved clones and applying the two-label prohibition is at most $|B|/m+|B|/n$, by looking for a second base label in $B$ in another part. The same inverse therefore supplies fixed weights
+\[
+ \frac{m}{D_*}(1+O(h|B|/n))
+\]
+on initially allowed lifted columns with degree $m$ and codegree at most 2. The defect has equal totals because the retained parts have equal sizes. The error tends to zero by \eqref{cost}.
+
+Use the process of Section~\ref{greedy}, now targeting $d=m(b/M)^{h-1}$ at remaining size $b$. The additional removal of all lifts of the chosen projection costs at most $2mt^{h-1}/D_*=2m/d_0\le2t$ at a surviving clone. It can occur there only when one of at most $t$ clones of its label is selected, with probability $O(t/b)$. Thus increments are $O(h+t)$ and the drift bound is $O((h\Delta+h^2+t^2)/b)$. We have $m=n^{1+o(1)}$ and $\log(M/T)=O((H+8)\log L)$. Consequently the minimum target is still $n^{1-o(1)}$. The stopped Azuma estimate with threshold $n^{0.7}$ still holds, since $m(h+t)^2=n^{1+o(1)}$. Iterating the drift bound with $\Delta+h+t^2$ in place of $\Delta+h$ gives $n^{0.7+o(1)}$ up to the first possible crossing. Hence the target is reached with probability tending to one. The remainder is compatible by $t\sigma_G=0$ and subtraction of $B$ and the chosen columns.
+
+For each good history its log probability equals
+\[
+ -(M-T)\log D_*-\sum_{i=0}^{M-T-1}\log\big[M(1-i/M)^h\big]+o(m)
+ =-m\log D_*-m\log m+hm+o(m).
+\]
+For the first equality divide the individual weights by total weight as in Section~\ref{entropy}. For the second use Stirling and $(|B|+T)(\log D_*+h\log m)=o(m)$, by \eqref{cost} and $\log D_*=O(kL+h\log L)$. Each completed lifted matching accounts for at most $m!$ histories. This proves \eqref{clonecount}. Subtract $hn\log(t!)$ and use
+\[
+ \log\binom{d_0}{t}=t\log d_0-\log(t!)+O(t^2/d_0),\qquad
+ d_0H_2(t/d_0)=t\log(d_0/t)+t+O(t^2/d_0).
+\]
+Since $ht/d_0=o(1)$, the stated formula follows.
+
+\head{Larger indices}
+For $L^{10}<t\le d_0/2$ put $p=t/d_0$. By Stirling the claimed main term differs from $NH_2(p)$ by $O(hn\log(t+1))=o(nt)$. The upper bound follows by counting all $nt$-subsets. If $p\ge\eps_k/4$, apply Theorem~\ref{interior} with constant witness $p$. The maximum is $NH_2(p)$ by concavity, and $Nd_0^{-1/64}=o(nt)$ since $\eps_k^{-1}=O(k^6)$.
+
+\head{The interval $L^{10}<t<\eps_k d_0/4$}
+Put $r=\lceil t/L^2\rceil$ and take a uniform $n(t-r)$-subset of columns. At each label the residual demand has mean $r$. A hypergeometric tail bound and a union bound give, with probability tending to one, absolute deviations at most $\sqrt t\,L$ simultaneously. Indeed the tail at a label is at most $2\exp(-\Omega(L^2))$. The relative deviation is at most $L^3/\sqrt t\le L^{-2}=o(\delta_k)$ by \eqref{growth}. Thus the residual demands are nonnegative, compatible and meet Theorem~\ref{layers} with $\lambda=r$, including its simplicity bound. Ban the sampled columns, at most $t$ through each label. Every successful sample therefore extends.
+
+Each solution contains at most $\binom{nt}{nr}$ such samples. It follows that
+\[
+ \log Z_t\ge \log\binom{N}{n(t-r)}-\log\binom{nt}{nr}+o(1)
+             =NH_2(p)-o(nt).
+\]
+Indeed the preimage cost is $O(nr\log(et/r))$ and shrinking the sample costs $O(nr\log(2d_0/t)+\log N)=o(nt)$ by $k=o(L)$. This covers all simple indices. For unrestricted repetitions, use the simple result at index 1 or 2 as appropriate and repeat.
+\end{proof}
+
+\begin{corollary}[Completion at every index]\label{prescriptions}
+Assume the hypotheses and admissibility of Theorem~\ref{all}. Let $U,V$ be disjoint sets of compulsory and forbidden columns respectively. Write $d=d_0$, $\delta=\delta_k$. Suppose
+\[
+ |U|\le\delta nt,\quad |V|\le\delta n(d-t),\qquad
+ \deg_U(v)\le t,\quad \deg_V(v)\le d-t,\quad
+ \deg_{U\cup V}(v)\le\delta d
+\]
+at every tagged label $v$. Then some simple solution contains $U$ and avoids $V$.
+\end{corollary}
+\begin{proof}
+By complementation swap $U,V$ if necessary so that $t\le d/2$. The endpoint $t=0$ is immediate. Remove $U\cup V$ from consideration and put $y=t\one-W\one_U$, using the full incidence matrix here. This demand is compatible. For $t\le\eps_k d/4$ use Theorem~\ref{layers}, since in each part the total deviation from $t$ is $|U|$ and the largest entry is at most $t$.
+
+Otherwise start with weight $p=t/d$ on the remaining columns. In the notation of Lemma~\ref{balance} take full lists and let $I$ restrict to the remaining columns. The error $z=y/d-PI(p\one)$ has equal part totals and norm at most $\delta$, since at a label its numerator is $p\deg_V-(1-p)\deg_U$. Add $IR(1-E)^{-1}z$ to these weights. The maximum change is at most $2h\delta/(1-2h\delta)<\eps_k/8$. All remaining weights are therefore at distance at least $\eps_k/8$ from either boundary. This exceeds $d^{-1/64}$ eventually by \eqref{growth}. Apply Theorem~\ref{interior} and restore $U$.
+\end{proof}

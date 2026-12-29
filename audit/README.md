@@ -8,19 +8,33 @@ This folder holds the reviews that bear on the paper. All of them are process-se
 | same folder, round files | fresh Codex examiner | rounding, layers and completion, granted index one | checked, conditional on Theorem 4 | direct count in `count-delta.md` |
 | same folder, count files | fresh Codex examiner | counts and the Latin square application, granted the listed inputs | deductions checked | changes in `count-delta.md` |
 | [`reviews/codex-end-to-end.md`](reviews/codex-end-to-end.md) | one further fresh Codex examiner (model and effort inherited, not recorded) | the whole proof in dependency order, joins included, and the supplementary applications granted the cited sources | no unsupported step found; three clarifications requested | all three made |
-| [`inputs/exchange/claude-replies-excerpt.md`](inputs/exchange/claude-replies-excerpt.md) | Claude, informed collaborator | short checks of single steps; the merger in reply 001 | no break found; several repairs suggested | see the replies. These are a collaborator's checks, not examinations |
+| [`reviews/codex-claims-final.md`](reviews/codex-claims-final.md) | fresh Codex examiner | claims and credits in the paper, README and records, at commit 0fc5f7d; not proofs | PARTIAL: three required fixes and some optional ones | all applied afterwards |
+| [`inputs/exchange/claude-replies-excerpt.md`](inputs/exchange/claude-replies-excerpt.md) | Claude, informed collaborator | short checks of single steps; in reply 001 the merger, for four rows and full lists | no break found; several repairs suggested | see the replies. These are a collaborator's checks, not examinations |
 
-The examiners read the text in [`inputs/reviewed-source/`](inputs/reviewed-source/). Its theorem numbers agree with the paper. Section numbers in the paper are higher by one, because an introduction was added.
+The three section examiners first read the earlier text in [`inputs/reviewed-source-first/`](inputs/reviewed-source-first/) and then only the revised passages (the `-delta` files). The end-to-end examiner read the revised text in [`inputs/reviewed-source/`](inputs/reviewed-source/). The theorem numbers of the revised text agree with the paper. Section numbers in the paper are higher by one, because an introduction was added.
 
 [`inputs/PRIORITY-klp-overlap.md`](inputs/PRIORITY-klp-overlap.md) records the comparison with Kuperberg, Lovett and Peled.
 
 ## Not covered by any examiner
 
-- The paper's abstract, Section 1 and the paragraph "What index one already gives" in Section 2, which were added after the reviews.
+- The passages written or changed after the end-to-end reading, listed next. They had a claims check only, not a proof check; Codex, as a collaborator, also checked the translation argument.
 - The bibliography and priority.
+
+## Changes after the end-to-end reading
+
+- Added: the abstract, Section 1, the paragraph "What index one already gives" in Section 2, and the Role of AI section.
+- Rewritten: "Related work" and "Method and credit" in Section 2, the opening paragraph of Section 12, and the bibliography.
+- Clarified at the examiner's request: the freshness budget in Lemma 8, the comparison of $|B|/n$ with $\varepsilon_k$ in Section 7, and the compatibility assumption after Lemma 11.
+
+No theorem, lemma or corollary changed its conclusion.
+
+## Disposition of the collaborator's concerns
+
+- Order of conditioning in the merger (reply 001, repairs 1 to 4): the proof in Section 5 states what is conditioned on in each comparison, and the fixed constant is explicit.
+- Indices between the sparse and dense ranges (reply 011): Section 11 treats them separately, by sampling most of the columns and completing the remainder with Theorem 2.
 
 ## Attribution of results
 
-Codex developed the proofs and the text of the technical sections. The idea of repairing a random subset by signed changes (Section 10) grew out of a suggestion by Claude, and Codex found the four-column exchange that carries it out. Claude also proposed a bounded version of the statement for unequal frequencies, which Codex strengthened and proved, and the translation argument in Section 2.
+Codex developed the proofs and the text of the technical sections. The idea of repairing a random subset by signed changes (Section 10) grew out of a suggestion by Claude, and Codex found the four-column exchange that carries it out. Claude also proposed a bounded version of the statement for unequal frequencies, which Codex strengthened and proved, and the translation argument in Section 2. The translation argument comes from a later message of the working exchange that is not in the excerpt filed here.
 
 One link to a private working note was removed from the copy of `inputs/codex-examination/README.md`; the original's hash is in `inputs/original-hashes-before-redaction.sha256`. Relative links inside `inputs/` point into the working folder the files came from.

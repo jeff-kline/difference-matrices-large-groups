@@ -1,0 +1,66 @@
+\section{Four-column exchanges for interior demands}\label{exchange}
+This proof of Theorem~\ref{interior} does not use a matching theorem. Write $d=d_0$ in this section. We require only $n\ge2$, $k\ge3$ and $d=n^{k-2}\to\infty$. In particular $n\le d$, $k\le 2+\log_2 d$.
+
+\head{Moving an arrow}
+Write $[x]$ for a unit demand at $x$ in a specified part $ij$. An arrow $x\to xt$ represents $D(x,t)=[xt]-[x]$. For $t\ne1$ and $z\ne x$ consider the four columns obtained by varying rows $i,j$ as follows, with all other rows fixed across the four columns.
+\[
+\begin{array}{c|cc}
+ & g_j=1 & g_j=t^{-1}\\ \hline
+ g_i=x & -[x] & +[xt]\\
+ g_i=z & +[z] & -[zt]
+\end{array}
+\]
+The signs specify deletion and insertion. In every other part the signed changes cancel since at most one endpoint varies. The net change in $ij$ is $D(x,t)-D(z,t)$. Even after normalization the four columns are distinct, since a third row is fixed. Take the other rows independently uniform. Each corner is uniform through its designated label, by using $g_j$ as the normalizing row. These assertions also hold for involutions and for coincidences among the four \emph{labels}. The order of multiplication matters.
+
+\begin{lemma}\label{round}
+Allow the discards in Theorem~\ref{interior}. Include the remaining columns independently with probabilities $p_c\in[\alpha,1-\alpha]$, $\alpha=d^{-1/32}$. With probability tending to one the resulting set $S$ has the following property simultaneously for all compatible demands $y$ within $R_d=3\sqrt{d\log d}$ in maximum norm of $W\one_S$. One can reach a simple realization of $y$ by changing at most $O(hnR_d)$ column decisions.
+\end{lemma}
+\begin{proof}
+\head{Available changes before any edits}
+Consider three distributions of proposed changes defined independently of $S$.
+\begin{enumerate}
+\item A uniform column with either prescribed sign.
+\item For a prescribed nonzero gradient $a\in\grad$, choose once and for all row multipliers whose images have differences $a$. Delete a uniform column and insert its image under left multiplication of the individual row potentials by these multipliers. Renormalize on the right. This is a permutation on columns and the two columns are distinct since the image changes by $a$.
+\item The rectangle above with prescribed $i,j,x,z,t$ and random remaining rows.
+\end{enumerate}
+For each distribution let $F(S)$ be the probability over the proposal of avoiding all discarded columns and finding all the negative columns present and all the positive ones absent. The discards spoil at most $4/16$ of the proposals by the marginal laws, including at a prescribed label. Distinctness and independence therefore give $\E F\ge3\alpha^4/4$. Changing bit $c$ changes $F$ by at most the probability the proposal contains $c$. These bounds sum to at most 4, with maximum at most $4/d$. The bounded differences inequality gives
+\[
+ \Pr(F<\alpha^4/2)\le \exp(-\Omega(d\alpha^8)).
+\]
+There are at most $2+nd+h n^3$ prescriptions, so all pass with probability tending to one. Fix this event.
+
+\head{Balancing the total and the image vector}
+Keep a record of every changed column, using it only once. Charge one unit of load to each of its tagged labels. The difference $y-W\one_S$ has common part total of modulus at most $nR_d$. Make this total zero by single changes of the required sign. If the remaining image sums give a nonzero gradient, perform the second type of exchange with this gradient. Each part now has both signed total and signed image sum zero.
+
+Avoid labels of current load at least $d^{0.75}$ in all random positions, and avoid previously changed columns. In these first two types every column is marginally uniform. At most $nR_d+2$ columns are changed in this stage. The fraction of overloaded labels in each part is at most $(nR_d+2)/(nd^{0.75})$. The probability of rejection from either rule is $O(hd^{-0.19})=o(\alpha^4)$. Thus the changes are possible, and the maximum load so far is at most $d^{0.75}+2$.
+
+\head{Two lists of arrows with the same multipliers}
+For each part pair all negative copies of its remaining discrepancy with the positive copies. Draw an arrow from each negative label to its partner. Call this the first list. The ordered product of the multipliers $x^{-1}y$ lies in $G'$ by the signed image condition. Append $O(\log n)$ commutator letters so that the product becomes 1, by the character calculation in Lemma~\ref{binary}. For each commutator $b,c,b^{-1},c^{-1}$ use two cancelling two-cycles with multipliers $b,b^{-1}$ and $c,c^{-1}$ in the first list, interleaving the letters in the indicated order. Drop trivial commutators.
+
+The second list follows the resulting word as a closed walk from 1. Split at repeated vertices into simple cycles, then triangulate every cycle of length greater than three. Insert both directions of each chord into the second list and an inverse pair with the same two multipliers in a new two-cycle in the first. Both lists still have the same multiset of multipliers. Their respective signed sums are the discrepancy in this part and zero. Each cycle can be translated independently on the left while preserving its multipliers and zero sum. Pair occurrences with the same multiplier between lists. For each pair use the displayed rectangle, skipping pairs with identical starting points. The sum of their changes is precisely the required discrepancy.
+
+\head{Controlling the repeated labels}
+There are $O(h(nR_d+\log n))$ arrows across both lists over all parts, by the sum of absolute errors, the first-stage changes and the linear cost of triangulation. At any tagged label at most $R_d+d^{0.75}+2$ initial discrepancy arrows have an endpoint there. For the added cycles in the first list and all cycles in the second list choose translations one short cycle at a time. Avoid labels already assigned at least $d^{0.75}$ cycle positions in this part. The fraction excluded is $O(h d^{-0.19})$, so this is possible by uniform translation of at most three positions. Counting both ends of the arrows, the fixed entries of all planned rectangles at any tagged label number $O(d^{0.75})$.
+
+Execute the rectangles one at a time. The total number of changes, including those still to be made, is $O(hnR_d)\le nd^{0.60}$ for large $d$, since $h=O(\log^2 d)$. In every part at most $nd^{-0.15}$ labels are currently overloaded. Outside the designated part each position is marginally uniform. Avoid overloaded labels there, at cost at most $4h d^{-0.15}$. At all times the maximum load is $O(d^{0.75})$, since after the first crossing only fixed positions can add to the load, apart from at most four positions within the crossing rectangle. Therefore the probability of using any previously changed column is $O(d^{-0.25})$ by uniformity through the designated label. Together these two losses are $o(\alpha^4)$ since $\alpha^4=d^{-1/8}$. Hence a successful assignment exists at each step, with the original signs still available. All changes have the prescribed net effect.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{interior}]
+The upper bound follows by entropy subadditivity applied to the bits of a uniform solution. For the lower bound take an optimizer $x$ and use $p=(1-\beta)x+\beta f$, $\beta=d^{-1/64}$. This gives the required slack $\alpha=\beta^2$ and loses at most $\beta N\log 2$ in entropy by concavity. With probability tending to one the sampled incidence vector differs from $y$ by at most $R_d$ at every label, by Hoeffding's inequality and a union bound. Also the negative log probability of the sample differs from $\sum_c H_2(p_c)$ by at most $u=\sqrt{N}(\log d)^{3/2}$ with probability tending to one, by independence and the $O(\log d)$ bound on each summand. Thus at least
+\[
+ (1-o(1))\exp\left(\sum_c H_2(p_c)-u\right)
+\]
+samples satisfy both estimates and Lemma~\ref{round}. Each resulting exact solution has at most $\sum_{j\le C hnR_d}\binom Nj$ preimages. The logarithm of this sum is $O(hn\sqrt d\,(\log d)^{3/2})=o(\beta N)$, proving the bound.
+\end{proof}
+
+For example, without discards, if $p$ is bounded away from 0 and 1 and $y$ has equal totals with $\|y-pd\one\|_\infty\le d\min(p,1-p)/(4h)$, the inverse of Section~\ref{weights} gives the witness $p\one+R(y/d-p\one)$. The theorem also allows profiles far from any constant. It requires one simultaneous fractional witness. Individual coordinates lying inside their capacity intervals do not supply such a witness.
+
+\begin{corollary}\label{denseall}
+Without any restriction on row growth, for $d\to\infty$ and $d^{1-1/32}\le t\le d-d^{1-1/32}$ in the full system, the same capacity and parity criterion as in Theorem~\ref{all} holds. Throughout this interval for $t\sigma_G=0$,
+\[
+ \log Z_t=NH_2(t/d)+O\big(hn\sqrt d\,(\log d)^{3/2}\big).
+\]
+\end{corollary}
+\begin{proof}
+Use the constant witness $t/d$ and sample directly at that probability in Lemma~\ref{round}. The entropy loss from mixing vanishes, and $u$ is bounded by the preimage error estimate above. The upper bound follows from the total size $nt$.
+\end{proof}
