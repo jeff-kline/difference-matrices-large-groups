@@ -1,0 +1,67 @@
+Put $A=G/G'$, written additively, and write $\pi:G\to A$. Let $s=k-1$, $h=\binom k2$. Use one tagged copy of $G$ for each edge $e=ij$, $i<j$, of the complete graph on the rows. A column is a vector of labels $(g_i g_j^{-1})_{i<j}$. We identify columns differing in their potentials by a common right translation, or equivalently set $g_k=1$. Their image vectors belong to
+\[
+\grad=\{(a_i-a_j)_{i<j}:a_i\in A\}\subset A^h.
+\]
+There are $N=n^{k-1}$ columns and $d_0=n^{k-2}$ through a given tagged label. An index-$t$ difference matrix uses every label $t$ times. Call it simple here if even after normalization its columns are distinct. We count unordered sets of these normalized columns with row and group names fixed. Put $\sigma_G=\sum_{x\in G}\pi(x)$ and $H_2(p)=-p\log p-(1-p)\log(1-p)$, using natural logs and $0\log0=0$.
+
+Unless explicitly stated otherwise, the results hold for each fixed $k\ge3$. We also track the estimates along any sequence $n\to\infty$ with
+\begin{equation}\label{growth}
+ k\ge3,\qquad k^7\log\log n=o(\log n).
+\end{equation}
+\begin{theorem}[All indices]\label{all}
+For sufficiently large $n$, a simple index-$t$ difference matrix exists exactly when
+\[
+ 0\le t\le d_0,\qquad t\sigma_G=0.
+\]
+For admissible $0<t<d_0$ the number $Z_t$ satisfies, uniformly in $t$,
+\[
+ \boxed{\displaystyle \log Z_t=hn\log\binom{d_0}{t}-(h-1)N H_2(t/d_0)
+       +o\big(n\min(t,d_0-t)\big).}
+\]
+At the two endpoints there is one solution. Allowing repetitions removes the upper limit on $t$.
+\end{theorem}
+
+
+\head{Prescribed frequencies}
+Write $W$ for the vertex by column incidence matrix. A demand $y=(y_e(x))$ of nonnegative integers is compatible if its part totals agree and
+\[
+ \Big(\sum_{x\in G}y_e(x)\pi(x)\Big)_e\in\grad .
+\]
+These conditions are necessary by addition. A matching is a set of columns without a repeated tagged label. For lists $X_e\subseteq G$ compatibility refers to their indicator demand.
+Put
+\[
+ J=3+6h(2s+1),\qquad H=hJ,\qquad \eps_k=(10^4(H+h^3))^{-1},\qquad
+ \delta_k=\eps_k/(20h).
+\]
+The constants are conservative. In particular $\eps_4=1/17460000$ and no practical cutoff is claimed.
+
+\begin{theorem}[Lists with repetitions]\label{layers}
+Suppose $y$ is compatible and for some positive integer $\lambda$, in every part,
+\[
+ \sum_x|y_e(x)-\lambda|\le\delta_k\lambda n .
+\]
+For sufficiently large $n$ there is a multiset of columns realizing $y$, with no restriction on the largest entry. One may ban up to $\eps_k d_0/4$ columns through each label. If also $\max y_e(x)\le\eps_k d_0/4$, the columns can be made distinct after normalization.
+\end{theorem}
+
+\begin{theorem}[Interior demands]\label{interior}
+Here $n\ge2$, $k\ge3$ and only $d_0=n^{k-2}\to\infty$ is required. One may first discard at most $d_0/16$ columns through each label. Restrict $W$ to the remaining columns. Suppose $y$ is compatible and $Wf=y$ for some fractional choice $d_0^{-1/64}\le f_c\le1-d_0^{-1/64}$ on those columns. For sufficiently large $d_0$ there are simple realizations and their number $Z(y)$ satisfies
+\[
+ 0\le\max_{0\le x\le1,\ Wx=y}\sum_c H_2(x_c)-\log Z(y)\le O(N d_0^{-1/64}).
+\]
+\end{theorem}
+
+\begin{theorem}\label{main}
+For sufficiently large $n$, every compatible family of lists of size at least $(1-\eps_k)n$ has a perfect matching. One may forbid an arbitrary set of columns, provided that for each tagged label at most $\eps_k n^{k-2}$ of the full columns through it are forbidden.
+\end{theorem}
+\begin{theorem}\label{maxplex}
+There is one explicit square $L_n$ for each sufficiently large $n$ such that, uniformly for $1\le t<n$, both $\log P_t(L_n)$ and $\log\max_L P_t(L)$ equal
+\[
+ 3n\log\binom nt-2n^2H_2(t/n)+o(n\min(t,n-t)).
+\]
+For $\eta\le t/n\le1-\eta$ with fixed $\eta>0$,
+\[
+ P_t(L_n)\ \ge\ \binom{n^2}{nt}\exp\big(-O_\eta(n^{3/2}(\log n)^{3/2})\big).
+\]
+\end{theorem}
+
+A t-plex in a Latin square of order n is an unordered subset of cells with t cells per row, column and symbol. P_t counts these. The proposed squares are addition mod n for odd n. For even n extend addition mod n-1 with a new row, column and symbol infinity. Replace the diagonal by infinity, put 2x in the two new cells indexed by x with one infinite coordinate and infinity at the new corner.

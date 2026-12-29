@@ -1,0 +1,49 @@
+\section{The maximum number of plexes in a Latin square}\label{plex}
+A $t$-plex is a subset of the cells meeting every row, every column and every symbol exactly $t$ times. Let $P_t(L)$ count them in a Latin square $L$ of order $n$. Luria \cite{luria} asked whether for $t=\lambda n$ with $\lambda$ fixed, at every sufficiently large order one can achieve at least $\binom{n^2}{nt}\exp(-o(n^2))$ plexes. The following gives that bound and also covers sparse $t$. The $t=1$ extremal asymptotic is due to Glebov and Luria \cite{gl}.
+
+\begin{theorem}\label{maxplex}
+There is one explicit square $L_n$ for each sufficiently large $n$ such that, uniformly for $1\le t<n$, both $\log P_t(L_n)$ and $\log\max_L P_t(L)$ equal
+\[
+ 3n\log\binom nt-2n^2H_2(t/n)+o(n\min(t,n-t)).
+\]
+For $\eta\le t/n\le1-\eta$ with fixed $\eta>0$,
+\[
+ P_t(L_n)\ \ge\ \binom{n^2}{nt}\exp\big(-O_\eta(n^{3/2}(\log n)^{3/2})\big).
+\]
+\end{theorem}
+\begin{proof}
+Assume $t\le n/2$ by complementation. For the upper bound, the small-index upper argument of Section~\ref{indices} uses only that every vertex has degree $n$ and every two vertices from distinct parts have codegree 1 before cloning. This holds for the triples (row, column, symbol) of any Latin square. For $t>(\log n)^{10}$ the trivial $\binom{n^2}{nt}$ upper bound suffices as before.
+
+For odd $n$ use the addition table of $\mathbb Z/n$. The three labels of a normalized column $(x,-y,0)$ are $x+y,x,-y$, so simple solutions and plexes correspond bijectively. Apply Theorem~\ref{all} and Corollary~\ref{denseall}.
+
+\head{One extra row, column and symbol}
+For even $n$ put $m=n-1$ and start with the addition table on $\mathbb Z/m$. Change the diagonal to $\infty$, put $2x$ in both $(x,\infty)$ and $(\infty,x)$, and put $\infty$ in the new corner. This is Latin since doubling permutes the old symbols. Put
+\[
+ C=\{0,\ldots,t-1\},\qquad A=C-t,\qquad B=C+t \pmod m.
+\]
+Select the diagonal cells indexed by $C$, the new column cells indexed by $A$ and the new row cells indexed by $B$. This meets each new constraint exactly $t$ times. The remaining demands on the old table are $t$ everywhere less the following multisets in the three parts, where $2A$ denotes elementwise doubling:
+\[
+ \text{rows } A\uplus C,\qquad \text{columns } B\uplus C,\qquad
+ \text{symbols } 2A\uplus 2B .
+\]
+Each part loses $2t$ entries, at most two at any label and at most one for $3t\le m$. In particular the demands are nonnegative. Since $\sum A+\sum B=2\sum C$ in $\mathbb Z/m$, the sum of row and column losses equals the sum of symbol losses. This is exactly compatibility under the above correspondence, using odd $m$. Forbid the old diagonal, which deletes one column through each tagged label. Every simple realization of the residual demands gives a distinct plex.
+
+\head{Dense range}
+Take $t\ge\eps_3 m/4$. Put $p=t/m$. Constant weight $p$ on the off-diagonal columns misses the desired degrees by at most two. Use Lemma~\ref{balance} with full lists and the diagonal ban. The normalized error has equal totals and norm at most $2/m$, so the linear inverse gives exact weights $p+O(1/m)$, bounded away from zero and one. Their binary entropies sum to $m^2 H_2(p)+O(m)$. The diagonal discards one of $m$ incident cells per label, and the corrected probabilities exceed $m^{-1/32}$ in distance from both boundaries for large $m$. Apply \eqref{direct} with $h=3$ and $d=m$ on the old table. This costs $O(m^{3/2}(\log m)^{3/2})$ in the logarithm. Replacing $m$ by $n$ in the main term costs $O(n)$. The same reasoning applies to any fixed interval $\eta\le t/n\le 1/2$, giving the quantitative bound.
+
+\head{Intermediate range}
+For $(\log m)^{10}<t<\eps_3m/4$ sample $m(t-r)$ off-diagonal cells uniformly, with $r=\lceil t/(\log m)^2\rceil$. Each label is sampled $t-r$ times in expectation since it has degree $m-1$ in $m(m-1)$ cells. The residual demands differ from $r$ by at most $2+\sqrt t\log m$ simultaneously with probability tending to one. They satisfy Theorem~\ref{layers} with parameter $r$. At each label the sampled cells together with the diagonal cost at most $t$ bans, since at least one unit of demand remains. The number of completions obtained, counting each at most once, is at least
+\[
+ (1-o(1))\binom{m(m-1)}{m(t-r)}\bigg/\binom{nt}{nt-m(t-r)} .
+\]
+Its log is $n^2H_2(t/n)-o(nt)$. Indeed the denominator costs $O((mr+t)\log n)$, and changing the upper binomial argument by $O(n)$ and the lower by $mr+t$ costs $O((n+mr+t)\log n)=o(nt)$.
+
+\head{Small range}
+For $t\le(\log m)^{10}$ use the lifted argument of Section~\ref{indices} on the old group with $t$ clones per label. Delete one clone at each of the $2t$ deficit labels per part. Build the auxiliary set on the full base lists less those labels, with the diagonal forbidden. These exclusions are within the bounds of Sections~\ref{merge}--\ref{pool}. The supply lemma tests arbitrary inputs, so later tuples may still involve remaining clones at deficit labels. Reserve one clone at each auxiliary label as before.
+
+For clarity, the full lifted part size is $mt$, the retained size is $M=mt-2t-|B_{\rm aux}|/3$ and the full degree is $mt^2$, writing $B_{\rm aux}$ for the auxiliary set. In the balancing estimate the extra losses from the deficit clones and diagonal are at most $6t/(mt)+1/m$ at any retained clone. The equal-total inverse still applies, with extra relative weight error $O(1/m)$. This adds $O(t)$ to the log probability error. The degree and codegree bounds in the greedy proof are unchanged up to constants, and the extra $2t$ missing steps cost $O(t\log m)=o(mt)$. The remainder is compatible by subtraction. Distinct projections follow by the same reserved-hole argument. Each completion has at most $(t!)^{3m}$ lifts. Hence
+\[
+ \log P_t(L_n)\ge mt\big(\log(mt^2)-2\big)-3m\log(t!)-o(mt).
+\]
+Changing $m$ to $n$ costs $O(t\log n)$. Expanding the binomial and entropy terms as in Section~\ref{indices} gives the claimed lower bound. In the upper bound either cutoff $(\log m)^{10}$ or $(\log n)^{10}$ may be used.
+\end{proof}

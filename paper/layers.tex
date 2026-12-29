@@ -1,0 +1,14 @@
+\section{Splitting arbitrary multiplicities}\label{layerproof}
+\begin{proof}[Proof of Theorem~\ref{layers}]
+Let $m$ be the common total. Make $\lambda$ layers of lengths $\lfloor m/\lambda\rfloor$ or $\lceil m/\lambda\rceil$, with the longer layers first. In each part separately, list $\min(y_e(x),\lambda)$ copies of each $x$ consecutively, followed after all these runs by all remaining copies in any order. Assign the successive positions cyclically to layers starting at 1. The primary copies of a given label occupy distinct layers. The number of missing primary copies over all layers and the number of extra copies are each at most $\delta_k\lambda n$ in a part. Since both the primary positions and the extra positions form intervals, each layer misses at most $\delta_k n+1$ labels and has at most $\delta_k n+1$ copies beyond the first in each part.
+
+\head{Passing the sums to the last layer}
+For each part in turn, walk along the layers. At step $j<\lambda$ interchange a label of layer $j$ with one of layer $j+1$ to make the image sum of layer $j$ zero. If $u\in A$ is the desired change, choose $g$ with $\pi(g)=u$. There is an $x$ present in layer $j$ with $gx$ present in layer $j+1$, since both supports have size greater than $n/2$. Each layer is touched at most twice, so throughout the operation each of the two bounds per layer is at most $r=\delta_k n+3$. By conservation the final layer has the original image sums. Every layer is now compatible.
+
+\head{Removing the extra copies}
+Work through the layers in order. In one layer take a separate column for every copy beyond the first, prescribing just that label. Require the other entries to be unused original singletons of the layer after the interchanges. There are at most $hr$ steps. In each other part at most $2r+hr$ labels are excluded by absence, multiplicity or previous use. A uniform column through the prescribed label therefore fails one of these tests with probability at most $h(h+2)r/n<1/2$. Here and below the growing parameters satisfy \eqref{growth}. External bans cost at most $\eps_k/4$. When simplicity is required ban every earlier column as well, including those from the current layer. Through any one label this costs at most $\max y_e(x)/d_0\le\eps_k/4$ in probability.
+
+The residual lists are sets. They are compatible by subtraction and each omits at most $(h+1)r\le\eps_k n$ labels. Theorem~\ref{main} completes the layer with the same bans. The bounds apply deterministically at every step, independently of the number of layers.
+\end{proof}
+
+In particular a simple index-$t$ design with $t\le\eps_k d_0/4$ can be completed from any simple partial prescription with at most $\delta_k tn$ columns respecting the multiplicity limits, provided $t\sigma_G=0$. Subtract the prescribed columns and ban their reuse. The entire budget of missing copies may be concentrated on a small set of labels.

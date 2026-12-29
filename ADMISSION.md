@@ -1,0 +1,15 @@
+# Release record
+
+**Current verdict: NOT YET ADMITTED.** Version 1.0.0 release candidate. Prepared 29 December 2026 by Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness and is not peer review.
+
+## Difference matrices of every index over large finite groups
+
+| Gate | Status | Evidence and limits |
+|---|---|---|
+| P1 · Prior work and credit | PENDING | [Search record](audit/P1-SEARCH-LOG.md). The closest works are Müyesser and Pokrovskiy (three rows, random lists, and the absorption strategy) and Kuperberg, Lovett and Peled (large uniform indices). |
+| A1 · Claims and evidence | PENDING | [Review record](audit/README.md). Process-separated AI reviews only; no independent human expert has examined the proofs. |
+| R1 · Reproduction and archive | PARTIAL | [Build and evidence](VERIFICATION.md), [citation](CITATION.cff), [correction policy](CORRECTIONS.md) and [license](LICENSE). [Manifest](MANIFEST.sha256). There is no tag, archive or DOI. |
+
+**Prose.** The author has seen the title and abstract and approved their direction. Final approval of the text is pending.
+
+The primary object is a proof. The release has no numerical experiment or computer certificate. The repository is private to the author.

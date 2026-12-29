@@ -1,0 +1,368 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\IfFileExists{glyphtounicode.tex}{\input{glyphtounicode}\pdfgentounicode=1}{}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{pine}{RGB}{13,88,80}
+\usepackage[colorlinks,allcolors=pine,pdftitle={Difference matrices of every index over large finite groups},pdfauthor={Jeffery Kline}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{pine}Difference matrices of every index over large finite groups}
+\fancyhead[R]{\small Release candidate 1.0.0}
+\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\grad}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1.}\ }
+\allowdisplaybreaks
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Difference matrices of every index\\[3pt] over large finite groups\par}
+\vspace{10pt}
+{\large Jeffery Kline\par}
+\vspace{4pt}
+{\small December 29, 2026\\[3pt]Release candidate for version 1.0.0\par}
+\end{center}
+\vspace{6pt}
+
+\input{front}
+\input{results}
+
+\begin{theorem}\label{main}
+For sufficiently large $n$, every compatible family of lists of size at least $(1-\eps_k)n$ has a perfect matching. One may forbid an arbitrary set of columns, provided that for each tagged label at most $\eps_k n^{k-2}$ of the full columns through it are forbidden.
+\end{theorem}
+
+\begin{corollary}\label{dm}
+For sufficiently large $n$, an index-one difference matrix exists exactly when the Sylow $2$-subgroups of $G$ are trivial or noncyclic. In that case every partial difference matrix of at most $\eps_k n$ columns extends, even with the local restrictions of Theorem~\ref{main} on new columns.
+\end{corollary}
+\begin{proof}
+For full lists the common sum $\sigma_G$ is zero precisely under the stated condition. Indeed $\sigma_G=|G'|\sum_{a\in A}a$. By inverse pairing it can be nonzero only for $|G'|$ odd and a nontrivial cyclic Sylow $2$-subgroup in $A$, in which case a Sylow $2$-subgroup of $G$ maps isomorphically to it. Conversely a nontrivial cyclic Sylow $2$-subgroup has a normal odd complement by Burnside's normal complement theorem (the normalizer acts trivially since the automorphism group is a $2$-group). It therefore maps isomorphically to the full $2$-part of $A$. A constant vector on the edges lies in $\grad$ only if zero, by a triangle. Subtracting each prescribed column preserves compatibility, so Theorem~\ref{main} applies.
+\end{proof}
+
+We will also count full difference matrices with the last row normalized and columns indexed by the first row. There is no quotient by automorphisms or row permutations. For groups satisfying Corollary~\ref{dm} the index-one estimate is
+\begin{equation}\label{count}
+ \log Z=n\big((k-2)\log n-(h-1)\big)+o(n).
+\end{equation}
+In particular the count is for unordered sets of normalized columns. Section~\ref{applications} gives the even cyclic application, where full index one is impossible.
+
+\head{Related work}
+Evans \cite{evans} relates difference matrices to cliques of orthomorphisms. At four rows there are detailed results even for individual groups, including the abelian case \cite{abelian} and work on nilpotent groups \cite{nil}. Our aim is uniformity over the group as its order grows. Montgomery \cite{am} counts arrays for a fixed cyclic group and growing index, allowing repetitions. His Theorem 2 also records the cyclic parity obstruction due to Drake. We estimate the logarithm for simple normalized sets. At three rows and index one, Eberhard, Manners and Mrazovi\'c \cite{emm} give much finer asymptotics.
+
+The general theorem of Kuperberg, Lovett and Peled \cite{klp} already covers some large uniform indices. We detail the overlap in Section~\ref{applications}. The small indices, in particular $t=1$, are outside the size bound in that theorem.
+
+\head{Method and credit}
+The use of absorption with pairs of a prescribed sum in $A$ follows the approach of M\"uyesser and Pokrovskiy \cite{mp}. We give the needed constructions below. The additional issue at $k\ge4$ is repeated labels outside a chosen star of row pairs. We separate the operations that could create these repetitions. Our dense version chooses small reserves \emph{after} the lists and bans are specified. A bounded correction to uniform column weights handles the rest. We do not assume a random-list theorem.
+
+\section{Balancing the remaining columns}\label{weights}
+Fix the lists and bans before sampling any reserve. We will prove existence separately for each such instance. We never require the same reserve to work for every choice of bans. Write $d_0=n^{k-2}$. A uniform full column gives independent uniform labels on any forest of row pairs, by choosing potentials at roots and solving on each tree. Thus each label is in $d_0$ columns and two labels in distinct parts are in exactly $d_0/n$ common columns.
+
+\begin{lemma}\label{balance}
+Suppose the retained lists have common size $M\ge(1-2\eps_k)n$ and the ban bound of Theorem~\ref{main} holds. On the allowed columns within them there are weights with every retained degree $n$ and every codegree at most 2. Individual weights are
+\[
+ \frac n{d_0}\left(1+O(h\theta)\right),
+ \qquad \theta=(h-1)(1-M/n)+\max_v \frac{\#\{\text{bans through }v\}}{d_0}.
+\]
+\end{lemma}
+\begin{proof}
+Let $P$ take a function on full columns to its conditional means at retained vertices, without shrinking the averaging denominator. For demands $y$ of equal total in each retained part extend $y$ by zero, and write $\bar y$ for its common full-part mean. The function
+\[
+ R y(c)=\sum_{v\in c}y_v-(h-1)\bar y
+\]
+satisfies $PRy=y$ by pairwise independence and has norm at most $2h\|y\|_\infty$. Write $I$ for the indicator of allowed retained columns, acting by multiplication. Here $P$ averages over the original $d_0$ columns and $I$ is applied only in the restricted problem. At a retained vertex the omitted fraction is at most $\theta$, by a union bound. Hence $E=1-PIR$ on equal-total demands preserves that space and has norm at most $2h\theta<1/4$. The defect $z=\one-PI\one$ belongs to the space since every retained part has the same size and every allowed column contributes once to each part. Its norm is at most $\theta$. Use
+\[
+ I\left(\one+R\sum_{j\ge0}E^j z\right).
+\]
+Its conditional means are one, and the correction has modulus at most $2h\theta/(1-2h\theta)$. Scaling by $n/d_0$ proves the claim. More generally the same proof works for any retained incidence mask $I$ for which the fraction of missing columns through each retained vertex is at most $\theta$ with $2h\theta<1/4$, provided the parts have equal size. On equal-total errors the correction map $IR(1-E)^{-1}$ has norm at most $2h/(1-2h\theta)$ and is a right inverse for $P$.
+\end{proof}
+
+\head{Parameters}
+Put $L=\log n$, $q=L^{-6}$, $\tau=q^3$, $T=\lfloor n q^{H+8}\rfloor$, and $\kappa=\lceil \tau D\rceil$ where $D=|G'|$ and $a=|A|=n/D$. We have $T=n^{1-o(1)}$ by \eqref{growth}. Throughout, constants in $O(\cdot)$ are absolute unless explicitly indicated. We build a small set $B$ within the lists that can be matched after removing a prescribed kind of paired holes. The rest of the lists will be matched down to exactly $T$ labels per part by Lemma~\ref{balance} and a greedy process. All column choices, including auxiliary ones, must avoid the bans. When using a uniform column conditional on one prescribed label, or an unconditional uniform column, the probability of a ban is at most $\eps_k$.
+
+\section{Changing one list}\label{switch}
+A unit is a singleton or an unordered pair of distinct labels within one part. A list of options consists of disjoint units of the same size and the same sum in $A$. We say auxiliaries accept an option if the auxiliaries together with that option admit a perfect matching. Other options remain unused. All auxiliary vertices will be fresh, avoiding previously reserved vertices, including all terminals. In this section we assume the forbidden vertices beyond the original list omissions number $o(n/h)$ in total. The bounds below will verify this during the construction.
+
+\begin{lemma}\label{binary}
+Two options $X,Y$ have common auxiliaries of size $O(hk\log n)$ accepting either one.
+\end{lemma}
+\begin{proof}
+Take the larger endpoint of the designated edge as root with potential 1. Orient star labels towards the root, inverting the stored labels as necessary. There are $s$ coordinates $u_i$, indexed from 0 with 0 designated. The other labels are quotients of two such potentials. A step $u_i\mapsto u_i t$ for all $i$ preserves all off-star labels.
+
+Draw one arrow $x\to y$ for each pair of a bijection $X\to Y$. Its multiplier is $x^{-1}y$. Their ordered product is in $G'$. Append commutators, written as four successive letters $b,c,b^{-1},c^{-1}$, to make the total product 1. Only $O(\log n)$ letters are needed. Indeed the mean representation matrix of a uniform commutator in an irreducible unitary representation of degree $d$ is $I/d^2$, by Schur averaging and character orthogonality. For $j$ independent commutators, the regular character expansion of $n$ times the probability of their product taking a fixed value in $G'$ has contribution one from each linear character. The remaining contribution has modulus at most $\sum_{d\ge2}d^2d^{-2j}\le n4^{-j}$, summing over representations. Take $j=\lceil\log_2 n\rceil$. Drop trivial commutators.
+
+In coordinate 0 use the designated arrows and put the appended letters in inverse-pair cycles. In every other coordinate use the entire word as a closed walk. Split this walk at repetitions and triangulate cycles longer than three, inserting both orientations of every chord. Do this identically in the nondesignated coordinates and put each new inverse pair in a two-cycle in coordinate 0. Every multiplier is nonidentity. Each occurrence now has one arrow per coordinate and all cycles have length two or three. Each cycle in each coordinate can be translated independently on the left.
+
+\head{Separating simultaneous occurrences}
+For each occurrence of $t$, form a packet of $s+1$ copies $P_0,\ldots,P_s$ of $t$ and $s$ copies $N_1,\ldots,N_s$ of $t^{-1}$. In coordinate $i=0,\ldots,s-1$ put the original arrow on $P_i$. For $1\le j\le s$ put $P_{i+j\bmod(s+1)}$ and $N_j$ on a new two-cycle with its own translate. This uses every copy once in every coordinate. Any copy has at most one original arrow. Two distinct copies share a new cycle in at most one coordinate, since $i$ is determined by the two indices. This remains true when $t=t^{-1}$.
+
+\head{Choosing actual labels}
+First translate each original short cycle to fresh labels, reserving all designated endpoints. Each position is marginally uniform. At most three positions are tested at a time. Next process one packet at a time, conditioning on its original arrows. Give all its new cycles independent uniform left translates. Before each step the potentials are independent uniform except for at most one fixed coordinate. The same holds after each step. Even when a whole word is long, we impose the ban test on one packet at a time. It never costs a factor of the word length in the failure probability for a single choice. Each of the two columns therefore has ban probability at most $\eps_k$. Every new star position and every off-star quotient is uniform.
+
+In any star coordinate different new cycles use independent shifts, and the two positions in one cycle differ. In a fixed off-star part two distinct copies have at least one endpoint with a new shift used by just one of the copies. Indeed there are at least two new endpoint occurrences across the copies, and if these were both on one shared cycle the other endpoint would be original in both, which is impossible. Conditioning on the other shifts bounds equality by $1/n$. Thus, excluding the intentional reuse of a cycle position or unchanged quotient between the two matchings, the probability of collision inside a packet is $O((hk)^2/n)$. There are at most $2h(2s+1)$ positions to check for omissions and previous use. The failure probability is at most
+\[
+ O((hk)^2/n)+2(2s+1)(h+1)\eps_k+
+ 2(2s+1)F_*/n,
+\]
+where $F_*$ counts extra forbidden vertices across all parts. For the last bound use at most $2(2s+1)$ positions per part. This is less than one. Select a successful assignment and reserve its labels before continuing.
+
+Use all before-columns for $X$, all after-columns for $Y$. Each cycle uses precisely its own positions on either side. Each off-star position is identical on both sides. Only the prescribed arrows change the set covered. Counting packets gives the claimed cost.
+\end{proof}
+
+\begin{lemma}\label{slots}
+Given $N$ disjoint option units and $N$ additional disjoint spare units in the same part, all of the same size and image sum, fix $0\le l\le N$. One can choose $O(Nh^2 k\log n)$ auxiliary vertices so as to accept all spares and any $l$ of the original units together. Without spares one can accept all but any one of $N\ge1$ units at cost $O(Nhk\log n)$.
+\end{lemma}
+\begin{proof}
+For the last assertion use Lemma~\ref{binary} on every consecutive pair along a path, with disjoint auxiliaries. To omit option $j$ take the left unit on links before $j$ and the right unit on links from $j$ onward.
+
+A slot can accept any one of at most 120 units. Order the entries of each unit. For each entry position choose independent uniform potentials in the $s-1$ other star coordinates, common to all options at that position. Insert the corresponding designated entry. The labels not involving the designated nonroot row are common. In each other varying part, the induced entries at a given position are distinct as the option varies. The induced units have the same image sum up to the fixed orientation and translation for that part. Reserve the common positions and all induced units. Existence follows by a union bound over at most 240 columns, each uniform conditional on its designated label. Distinct positions of a unit use independent potentials, so unintended collisions across positions cost $O(h\cdot120^2/n)$. On every varying off-star part put the preceding path omitting the selected induced unit. The chosen columns use precisely the omitted units, all common positions and the chosen terminal. With disjoint path auxiliaries the cost per slot is $O(h^2 k\log n)$.
+
+Take $M=N+l$ slots for $N>0$. Have each slot choose 40 independent uniform spare neighbors. Also send each class of $N$ units to the slots by 40 independent uniform injections per class. Ignore duplicate edges. Each slot has degree at most 120. For $j\le M/4$ the probability that some $j$ slots see fewer than $j$ spares is at most
+\[
+ \binom Mj\binom N{j-1}(j/N)^{40j}\le (2e^2 2^{-38})^j.
+\]
+For $j>M/4$ put $t=M-j+1$. A Hall failure for some permitted selection implies that $t$ units avoid those $j$ slots. Sampling by injection only lowers the avoidance probability relative to replacement. The bound is
+\[
+ \binom{2N}t\binom M{t-1}((t-1)/M)^{40t}\le(2e^2(3/4)^{38})^t.
+\]
+Here one may replace the smaller binomial bound $(em/(j-1))^{j-1}$ by $(em/j)^j$ when $j\le m$, and likewise for $t$. The two geometric series sum to less than one. Thus the slots can be perfectly assigned to every permitted set of units. Internal vertices are reserved separately for each slot, even when options recur across slots. The case $N=0$ is empty.
+\end{proof}
+
+
+\section{Merging the last tuples}\label{merge}
+Choose a normalized group column $w$ and let $d=\pi(w)\in\grad$ so that in each part $e$, $w_e$ has at most $4h$ square roots in $G$ and $d_e$ at most $4h$ halves in $A$. A uniform column works with probability at least $1/2$, since both expected counts are one in each part. Nothing requires $w$ itself to be allowed. A pair in part $e$ consists of two distinct vertices whose images sum to $d_e$.
+
+A tuple has one label from each part. Its defect is its image vector modulo $\grad$. We want to cover $T$ disjoint tuples of total defect zero. We combine two tuples at a time, carrying their total defect in a new output tuple. The final operation uses three tuples and has no output. New vertices, including outputs, will be called holes because they are taken out of a set that can match its own remainder.
+
+\head{Removing heavy classes in advance}
+In each part call a coset of $G'$ heavy if at least $D/4$ of its vertices are missing from $X_e$. Also exclude its partner class, with image $d_e-g$ for a class with image $g$. Let $Y_e$ be $X_e$ less these exclusions. Each part has lost at most $9\eps_k n$ labels in total. A surviving class contains more than $3D/4$ available labels and has a surviving partner. These exclusions constrain only new holes. We never restrict the input tuples to these classes.
+
+\begin{lemma}\label{supply}
+Independently sample each vertex in the $Y_e$ with probability $q$, obtaining $Q_e$. With probability tending to one every pair of input tuples, and every triple of input tuples of total defect zero, admits the corresponding operation below with all new vertices in $Q$. It can avoid on these new vertices any extra set of at most $n q^H/(40H^2)$ vertices, even chosen after sampling. For $D\le2J/\tau$ all new images within a part may be required to be distinct. Here repeated input labels are interpreted as separate formal copies. Every new vertex must avoid the base labels of the inputs. We use the repeated-label version only in Sections~\ref{indices} and~\ref{plex}.
+\end{lemma}
+\begin{proof}
+Write $b_j$ for the image vectors of the inputs. For two inputs take a uniform gradient $L_0$ and set $b_3=L_0-b_1-b_2$. This is an artificial third tuple. Keep a separate output of images $d-b_3$, paired with the artificial entries. For three inputs take $L_0=b_1+b_2+b_3$. In each case choose independent uniform gradients $C_1,C_2$, and $C_3=L_0-C_1-C_2$. They are pairwise independent given the three $b$'s. Include these three scaffold columns at the image level.
+
+\head{Reflected columns}
+For each part $f$ separately orient the star as in Section~\ref{switch}. In its designated coordinate use the arrows $C_{j,f}\to b_{j,f}$ for $1\le j\le3$. The three increments sum to zero. In every other coordinate let them trace a three-cycle with an independent uniform starting point in $A$. Pad each occurrence by the $2s+1$ copies in Lemma~\ref{binary}, now additively, with independent uniform starts for each padding cycle. Keep formal multiplicities even at zero increments. Revert to the original edge orientations. For each copy let $P,P'$ denote the gradients before and after the operation. Include both $P'$ and $d-P$ as columns.
+
+For a fixed part $e$ the pairing is as follows.
+\begin{itemize}
+\item Off the star, $P'_e=P_e$, so pair it with $d_e-P_e$.
+\item On a cycle, pair a post-entry with the reflected pre-entry of the next step.
+\item For the three designated arrows of $e$ pair $d_e-C_{j,e}$ with the corresponding scaffold entry. The three unpaired post-entries are $b_{j,e}$.
+\end{itemize}
+There are $3h(2s+1)$ pairs per part in addition to the three entries. Each required entry has its own post-column, so no column has two prescribed labels. There are $J$ columns. The final operation introduces $J-3$ new vertices per part. A binary operation introduces $J-1$, counting the artificial entry and the unconsumed output. The output has the combined defect since $d,L_0\in\grad$. For $k=4$ there are $5\cdot21+18+3=126$ pairs per part before adjoining the artificial and output pair.
+
+\head{Distinctness in the quotient}
+Represent each formal pair once by its scaffold entry, a cycle position, an off-star pre-entry or the artificial entry. Each representative is uniform in $A$. For the artificial entry this is before conditioning on $b_3$. Self-reflection costs at most $4h/a$ per representative. For two representatives in a part, equality or a sum of $d_e$ has probability at most $1/a$ for each test, as follows.
+\begin{itemize}
+\item Scaffolds are pairwise independent conditional on the $b$'s. Against an artificial entry use the conditional uniformity of the scaffold.
+\item Conditional on $b$'s and scaffolds, different designated constructions use independent shifts. Within one construction the part is either incident to the root or off its star. Distinct cycles in a star coordinate have independent shifts. For off-star entries from different packets use independent padding shifts. Within a packet the unshared shift from Lemma~\ref{binary} has coefficient $1$ or $-1$ in either test.
+\item For two positions of the same cycle, do \emph{not} fix the scaffolds. The positions are $u,u+c$ where $c$ is up to sign a single increment (also for the three-cycle). Conditional on the $b$'s it is uniform, and $u$ is independent of it by the uniform translation. Thus $c=0$ and $2u+c=d_e$ each cost $1/a$, even in exponent two.
+\end{itemize}
+A representative or its reflection matches a fixed actual input image with probability $1/a$. Input images may repeat. We only exclude collisions involving new vertices.
+
+\head{Lifting and avoiding bans}
+Lift each gradient independently by uniform row potentials in its cosets, conditioning on the prescribed actual label if there is one. Artificial entries can be left free. Choose each output independently in its coset. Given images, a free edge of a column is uniform in its coset even after fixing a different edge, by the two-edge forest calculation. New positions in the same part are in different columns or the separate output. Thus the probability of actual equality is the probability of image equality times an additional factor $1/D$ for actual equality, including comparisons against inputs. Total failure for actual collisions is $O(h H^2/n)$. If $D\le 2J/\tau$, even the image collision bound $O(h H^2/a)$ is $o(1)$.
+
+For bans we need a whole-column marginal. Each scaffold is a uniform gradient given the input tuples, so its lift is an unconditional uniform column with respect to the scaffold choice. Charge its ban probability \emph{before} fixing the scaffold images. On a fixed coset box there is no such estimate. In any copy at most one star coordinate is active, all the others being independently translated padding positions. Conditional on the active image and the increments, the padded coordinates are independent uniform in $A$, both before and after the step. Subtracting from $d$ preserves that independence. Thus each column after lifting is uniform given at most one actual star coordinate, or a mixture of such laws. Indeed in star coordinates the lifts of the other potentials are independent uniform in the specified cosets. No conditioning on success has yet been made. Hence the total ban cost is at most $J\eps_k$. Each new vertex is marginally uniform in $G$ before any rejection, so loss to $G\setminus Y_e$ is at most $9H\eps_k$. This proves simultaneous success with probability greater than $1/2$.
+
+\head{Sampling}
+For fixed inputs, greedily extract $\lfloor n/(4H^2)\rfloor$ choices disjoint on all new vertices. Each earlier choice costs at most $H^2/n$ by the unconditional marginals. Each choice survives independently with probability at least $q^H$. A Chernoff bound leaves at least $n q^H/(12H^2)$ choices except with probability $\exp(-\Omega(n q^H/H^2))$. Since $n q^H=n^{1-o(1)}$, this suffices for all at most $2n^{3h}$ prescriptions. One extra forbidden vertex spoils at most one surviving choice.
+\end{proof}
+
+
+\section{The auxiliary set}\label{pool}
+Fix a successful sample from Lemma~\ref{supply} with $|Q_e|\le2qn$ and, if $D>1/(12\tau)$, between $qD/2$ and $2qD$ sampled vertices in each surviving class. These additional requirements hold with probability tending to one by Chernoff, since then $qD>q^{-2}/12$. For $D\le1/(12\tau)$ discard all self-partnered classes. Retain sampled vertices only in classes whose partner is also represented. Write $P_e$ for this set. Any paired holes from the lemma automatically belong to $P_e$, since in the small case the distinct-image requirement excludes pairs in a self-partnered class.
+
+\head{How many holes can be requested}
+Perform $T-3$ binary operations followed by the final triple. Each output is used exactly once later. They introduce
+\[
+ m=(T-3)(J-1)+(J-3)\qquad\text{vertices per part},\qquad
+ T+m=(T-2)J .
+\]
+Require each class to contribute at most $\kappa$ holes. For $D\le 2J/\tau$ exclude whole classes in that part used by earlier holes. For larger $D$ exclude classes with more than $\kappa-J$ earlier holes. Since then $\kappa-J\ge\tau D/2$, the total exclusions in either case, counting also all starting vertices and earlier holes, are at most
+\[
+ O(hJ^2 T/\tau)=o(nq^H/H^2).
+\]
+Indeed $H^2 hJ^2 q^5=o(1)$ by \eqref{growth}. The exclusions apply to new positions only. Lemma~\ref{supply} therefore works throughout, independently of the choice of intermediate outputs. This also proves that at least one feasible hole family exists before choosing any final inputs. Use $T$ disjoint full columns as dummy tuples, available greedily since $hT/n=o(1)$. Dummy columns need not themselves be allowed.
+
+\head{A set accepting every such family}
+For each represented class $g$ of a part let $N_g$ be its population in $P_e$. Put $b_g=\kappa$ for distinct partners and $b_g=2\kappa$ for self-partners. We prepare to take any $N_g-b_g$ singletons in the class. There are two cases.
+\begin{itemize}
+\item If $D\le1/(12\tau)$, the retained classes have distinct partners and $\kappa=1$. Use the path in Lemma~\ref{slots} to omit one singleton, with \emph{no singleton spares}. For $N_g=1$ this is the empty path. The sole label will be a hole or an endpoint of a selected pool pair.
+\item If $D>1/(12\tau)$, then $qD/2\le N_g\le2qD$ and $6\kappa\le 6(\tau D+1)=o(qD)$ uniformly. Only in this case reserve $N_g$ spare singletons in the same class outside $Q_e$, possible since the class has more than $3D/4$ available labels. Use the selector with these spares and demand $N_g-b_g$.
+\end{itemize}
+
+Also make a pool of disjoint pairs inside $P_e$. Take one pair between distinct partner classes when $\kappa=1$, and $3\kappa$ otherwise. Take $3\kappa$ inside each represented self-partner. The size bounds give room. For every hole family described above, supplement the holes with pool pairs to reach $b_g$ labels in each class. Between distinct partners the hole counts coincide and at most $2\kappa$ pairs are blocked. With just one pool pair it is needed only at zero load. In a self-partnered class the load is even and blocks at most $\kappa$ pairs. Thus the required supplement is possible and the number of pool pairs used in the part is fixed,
+\[
+ l_e=\left(\sum_g b_g-m\right)/2.
+\]
+Nonvacuity above guarantees this is an integer in range.
+
+Reserve as many spare pairs in the part as the pool contains, with image sum $d_e$. The permutation $x\mapsto x^{-1}w_e$ has at most $4h$ fixed points. Its nontrivial cycles give at least $(n-4h)/3$ disjoint pairs by taking alternate edges and dropping one vertex on odd cycles. Omissions and reservations use at most $\eps_k n+O(qn)$ vertices in the part. Reserve all terminals and spares globally before constructing any internal auxiliaries. Apply Lemma~\ref{slots} to the pool with demand $l_e$ and to the singleton choices. The selected pool endpoints and the selected singletons partition the nonholes of $P_e$. Possible overlap of the two menus costs no vertex in the actual matching.
+
+Let $B$ consist of all $P_e$, spares and internal auxiliaries. The construction and the preceding reservation used in total at most
+\begin{equation}\label{cost}
+ O(h^3 k q n \log n)=o(n/h)
+\end{equation}
+vertices, since there are $O(hqn)$ units and \eqref{growth} holds. For instance $h|B|/n=O(k^9 L^{-5})=o(1)$ and $hL|B|/n=O(k^9 L^{-4})=o(1)$. These estimates verify the extra-exclusion allowance in Section~\ref{switch} and the error bounds for counting. The spares and switch interiors were chosen directly in the original dense lists, avoiding earlier reservations. Only the hole positions undergo random thinning. Every feasible hole family can be removed from $B$ leaving a perfect matching. Such a family has $m$ vertices per part with sum vector $(m/2)d\in\grad$. By nonvacuity, $B$ is itself compatible. No auxiliary vertices outside $P_e$ need to serve as holes.
+
+\section{Matching down to the required remainder}\label{greedy}
+Outside $B$ there are $M\ge(1-2\eps_k)n$ retained labels per part by \eqref{cost}. Apply Lemma~\ref{balance}. Starting with these fixed weights, repeatedly sample a remaining column proportionally to its weight and delete its vertices. We show that with probability tending to one this process can take $M-T$ steps. The proof tracks degrees only.
+
+After $i$ steps put $u=(M-i)/M$, $b=Mu$ and $d=nu^{h-1}$. Until the target, $b,d=n^{1-o(1)}$ since $h(H+8)\log L=o(\log n)$. For each active vertex track its weighted degree minus $d$, freezing the old error on the step that removes the vertex. Stop at the first maximum absolute error $\Delta>n^{0.9}$ or the target. Before this stop the total remaining weight is $b(d+O(\Delta))$ by summing over one part. Every active vertex has removal probability $b^{-1}(1+O(\Delta/d))$ and every distinct pair has joint removal probability at most $4/(bd)$ by the codegree bound.
+
+Fix a vertex $v$ of degree $d_v$. For an incident column sum the removal probabilities of its $h-1$ other vertices. Subtracting double hits and hits that also remove $v$ costs at most $O(h^2/(bd))$ by the pair bound. This bound is multiplied by the incident weight $d_v$, and $d_v/d=1+O(\Delta/d)$. Thus the expected degree loss, taken as zero when $v$ itself is removed, is
+\[
+ (h-1)d_v/b+O((h\Delta+h^2)/b).
+\]
+The target drops by $(h-1)d/b+O(h^2d/b^2)$, and freezing that drop on removal changes its expectation by $O(hd/b^2)$. Since $d/b\le n/M\le2$, the absolute drift of each error is at most $O(h(\Delta+h)/b)$. Each increment is $O(h)$ by the codegree bound. Freeze the process after the stop. By Azuma and a union bound over all vertices and times, all cumulative centered increments have modulus at most $n^{0.7}$ with probability tending to one. Starting from zero, the maximum error at time $i$ plus $h$ is bounded by $h+n^{0.7}$ plus the sum over prior times $j$ of $O(h/(M-j))$ times $\Delta_j+h$. Iteration through the first possible crossing yields
+\[
+ \Delta+h\le (h+n^{0.7})\exp\{O(h(1+\log(M/T)))\}
+       =n^{0.7+o(1)}
+\]
+as $h(H+8)=O(k^7)$. This contradicts early crossing. Positive total weight excludes an earlier failure to move.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+The unmatched vertices outside $B$ form compatible lists of size $T$ by subtraction. Group them arbitrarily into $T$ tuples of total defect zero. Section~\ref{pool} matches them using holes in $B$, then covers the remainder of $B$. All columns respect the bans.
+\end{proof}
+
+
+\section{Counting with restrictions}\label{entropy}
+The same method gives a counting law on the original restricted lists. Let $m_0$ be their common size and $\mathcal C$ the allowed columns within them. For a fractional perfect matching $x$ (nonnegative column masses with sum 1 through each vertex) write
+\[
+ \mathcal E(x)=-\sum_{c\in\mathcal C}x_c\log x_c,\qquad 0\log0=0.
+\]
+\begin{theorem}\label{entropytheorem}
+Under the hypotheses of Theorem~\ref{main} the number $Z$ of perfect matchings satisfies
+\[
+ \log Z=\max_x\mathcal E(x)-(h-1)m_0+o(n).
+\]
+\end{theorem}
+
+\begin{proof}
+\head{A bounded product scaling}
+Use $P,I,R,E$ from Lemma~\ref{balance} on the original lists. The equation $PI\exp(Ry)=\one$ has a solution of equal part totals with $\|y\|_\infty\le2\theta$. Indeed iterate
+\[
+ y\mapsto\one-PI\one+Ey-PI\big(\exp(Ry)-1-Ry\big).
+\]
+All terms have equal part totals. On this ball the Lipschitz constant is at most $2h\theta+2h(e^{4h\theta}-1)<1/2$, since $h^2\theta\le h^3\eps_k\le10^{-4}$. The map takes zero to a vector of norm at most $\theta$, so the contraction principle applies.
+The weights $x_c=\exp((Ry)_c)/d_0$ on $\mathcal C$ are in $[1/2,2]/d_0$. Their logarithms are sums of vertex terms plus a constant. Hence $\sum_c z_c\log x_c$ is the same for every fractional perfect matching $z$, including integral ones. By nonnegativity of relative entropy for equal masses, $x$ maximizes $\mathcal E$. Every perfect matching has product of its weights equal to $\exp(-\mathcal E(x))$.
+
+\head{Upper bound}
+Expose a uniform random perfect matching by visiting vertices in decreasing order of independent uniform $[0,1]$ priorities. Reveal the column at a vertex only when its column has not yet been exposed. These revelations determine the matching. Given the priorities and past, if $v$ is uncovered and $S_v$ is the sum of masses of columns through $v$ avoiding already covered vertices, the conditional entropy of its choice is at most
+\[
+ \log S_v-\E(\log x_{c(v)}\mid\text{past and priorities}).
+\]
+This follows by comparison with probabilities $x_c/S_v$. The negative log terms sum in expectation to $\mathcal E(x)$.
+
+For the log terms fix a matching, condition on priority $u$ at $v$ and on $v$ being first in its column, an event of conditional probability $u^{h-1}$. A candidate through $v$ meeting $h-1$ distinct other matching columns survives with probability $u^{h(h-1)}$. Bound all other candidates by survival probability one. They contain two labels from a common matching column. Summing their masses over $v$ costs at most $h m_0\binom h2(2/n)$ by the full codegrees, uniformly in the matching. Averaging over vertices and applying Jensen gives an upper contribution
+\[
+ hm_0\int_0^1 u^{h-1}\log\big(u^{h(h-1)}+O(h^2/n)\big)\,du
+ =-(h-1)m_0+o(n).
+\]
+Indeed substitute $z=u^h$. Above $z=n^{-1/(2(h-1))}$ the extra logarithm is $O(h^2/\sqrt n)$. Below this cutoff its integral is bounded by the integral of $1+(h-1)|\log z|$, which is $o(1)$ by \eqref{growth}.
+
+\head{Lower bound}
+Return to the lists outside $B$ of size $M$. Retain $x$ there. Its vertex sums differ from one by at most $2|B|/n$ by the codegree bound. The defect has equal part totals. Correct it by the linear inverse from Lemma~\ref{balance} on the smaller lists, adding $IR(1-E)^{-1}$ applied to this defect, divided by $d_0$. The resulting weights $x'_c$ satisfy $x'_c/x_c=1+O(h|B|/n)$. Use $nx'_c$ in Section~\ref{greedy}. The codegrees are at most 3 instead of 2, which changes only absolute constants in the pair and increment estimates.
+
+Each good ordered history of $M-T$ choices extends to a perfect matching. Its log probability is
+\[
+ \sum_{c\ \mathrm{chosen}}\log x_c
+   -\sum_{i=0}^{M-T-1}\log\big[M(1-i/M)^h\big]+o(n).
+\]
+Indeed the stepwise relative error from degree tracking is $O(n^{0.9}/d)=o(1)$ uniformly, and $h|B|/n=o(1)$. Extending the first sum to its completed matching costs $O((|B|+T)k\log n)=o(n)$ by \eqref{cost}. The second sum is $m_0\log m_0-hm_0+o(n)$ by Stirling's formula, since $(|B|+T)h\log n=o(n)$. Each full matching contains at most $m_0!$ ordered histories, and good histories have probability $1-o(1)$. This gives the lower bound. For the unrestricted full lists $x_c=1/d_0$, proving \eqref{count}.
+\end{proof}
+
+
+\input{layers}
+\input{trade}
+\input{indices}
+
+\input{plex}
+
+\section{Applications}\label{applications}
+The following conclusions use only the set version and its count. The existence arguments allow the growing $k$ in \eqref{growth}.
+
+\head{Orthomorphisms}
+Normalize the last row to 1 and invert each entry. Use the first inverted row as argument $x$. Each of the other $k-2$ inverted nonconstant rows gives a permutation $f$ for which $x^{-1}f(x)$ is a permutation. For two such rows $f,g$, the map $f(x)^{-1}g(x)$ is also a permutation. Thus their number can tend to infinity uniformly over Hall--Paige groups. For odd cyclic groups the original $k-1$ nonconstant rows have pairwise differences that are permutations, giving a growing lower bound in the problem of Chandran, Rajendraprasad and Singh \cite{crs}. We do not determine the maximum.
+
+\head{Multisets and covering}
+If lists of equal length differ from the full lists by at most $h$ single insertions and $h$ single deletions in total, multiplicities allowed, the gradient condition still suffices. Take one column for each excess copy beyond the first, prescribing its label in the relevant part. In every other part use a fresh label of original multiplicity one. Given the prescribed label the others are individually uniform, so the cost of all exclusions at a step is $O(h^2/n)$. Subtract these columns. The remaining lists are compatible sets of common size at least $n-2h$, so Theorem~\ref{main} applies.
+
+A covering uses every quotient at least once on every pair and a packing at most once. When $\sigma_G\ne0$, choose $z$ lifting $\sigma_G$ (of order two in $A$). Duplicate $z$ in each full list for a covering, or omit it from each for a packing. These give zero sums. Thus the minimum covering length and maximum packing length are respectively $n+1$ and $n-1$. When $\sigma_G=0$ both are $n$. Transposing gives the strength-two cyclic covering numbers in the convention of Rone \cite{rone}. In particular this covers the large-order tails of the five- and six-factor questions there, without giving a usable cutoff.
+
+\head{Even cyclic orders}
+Over $\mathbb Z/n$ for even $n$ require full lists on pairs incident with row $k$. In other parts omit zero and duplicate $n/2$. These sums are the gradient of $(n/2,\ldots,n/2,0)$. Normalizing row $k$ to zero gives permutations $f_i$ for $1\le i<k$. In the cyclic Latin squares
+\[
+ L_i(r,c)=f_i(r)+c
+\]
+a given pair of symbols $(a,b)$ occurs as often as $a-b$ occurs in $f_i-f_j$. This is zero for equal symbols, twice for antipodal symbols and once otherwise. Consequently the maximum number of mutually nearly orthogonal cyclic Latin squares \cite{mnols} tends to infinity along \emph{all} even orders. For example $\lfloor(\log n)^{1/8}\rfloor$ squares are available eventually.
+\begin{corollary}\label{latin}
+Fix the order of the $k-1$ squares and the symbol names and impose $f_1(r)=r$. The log count of these cyclic families, nearly orthogonal for even $n$ and orthogonal for odd $n$, is
+\[
+ n\big((k-2)\log n-(h-1)\big)+o(n)
+\]
+along \eqref{growth}.
+\end{corollary}
+\begin{proof}
+Indexing the columns by their first entry is unique since the anchor lists are permutations. For odd $n$ apply \eqref{count}. In even order, fix the preliminary columns constructed above to dispose of all excess copies. Use a different column for each nonanchor pair. In its column only that pair takes the antipodal difference among the nonanchor pairs, and none take zero. Their number is at most $h$. On the residual lists $\theta\le h^2/n$ with no bans. The product scaling in Theorem~\ref{entropytheorem} has $\log x_c=-\log d_0+O(h^3/n)$, so the residual entropy is $(n-O(h))\log d_0+O(h^3)$. Every completion yields a different normalized family. This gives the lower bound.
+
+Conversely, from any solution mark one occurrence of each duplicated label and remove the union of the marked columns. There are at most $h$ such columns, even if several marked occurrences coincide in a column. The remaining entries are sets, possibly missing both copies of a label. They are compatible by subtraction and the same estimate applies uniformly. There are at most $(h+1)n^{(k-1)h}=\exp(o(n))$ choices for the removed columns and these determine the residual lists. This proves the upper bound.
+\end{proof}
+
+\head{Partially prescribed cyclic squares}
+For the reduced lists of squares in Corollary~\ref{latin}, one may prescribe arbitrary cells on up to $\lfloor\eps_k n/2\rfloor$ distinct row indices across the list, subject only to the following consistency tests. Each prescribed $L_i(r,c)$ forces $f_i(r)=L_i(r,c)-c$. These values must be well defined and agree with $f_1(r)=r$ and the anchor $f_k(r)=0$. In the touched rows, all already determined differences must respect their target multiplicities, including the anchor differences.
+
+Indeed fill one missing value at a time in the touched rows, charging each newly determined difference to its list. For each incident part, at most the number of touched rows plus one values are excluded, counting the possible missing zero. The union bound over $k-1$ incident parts leaves room. Subtract the completed columns. At most $h$ extra copies still have to be disposed of as above. Given a designated excess label in a column, each other label is uniform, so avoiding all depleted or nonsingleton labels costs at most $h(\eps_k/2+(2h+2)/n)<1$. After these choices the residual sets have size at least $(1-\eps_k)n$. The gradient condition persists by subtraction. Apply Theorem~\ref{main} and index the new columns by their first entry. This completes the requested cells. In this assertion the fixed first row of the difference matrix is accounted for via the indexing, so untouched indices need no additional prescriptions.
+
+\head{Every index}
+For a positive integer $t$ an index-$t$ matrix requires every quotient exactly $t$ times, allowing repeated columns. Necessarily $t\sigma_G=0$. This suffices for large $n$ simultaneously for all $t$. If $\sigma_G=0$ repeat an index-one matrix. Otherwise $t$ is even. Apply Corollary~\ref{dm} to $G\times C_2$, whose Sylow $2$-subgroup is noncyclic, then project to $G$ to get index two and repeat. This avoids a random partition of repeated labels.
+
+For fixed $k$ only finitely many pairs $(G,t)$ up to group isomorphism can be exceptions. To see this for bounded $G$, take the free abelian group on tagged labels modulo the integral span of columns. Write $c_e$ for the generator at 1 and $f_e(x)$ for the generator at $x$ minus $c_e$. We have $\sum c_e=0$. Varying rows $i,j$ separately and together and taking the mixed difference gives
+\[
+ f_{ij}(xy^{-1})=f_{ij}(x)+f_{ij}(y^{-1}).
+\]
+Thus these maps factor through $A$, and single-row changes impose the gradients. Conversely counts modulo the all-ones vector and image sums modulo gradients annihilate all columns. Hence equal sizes and gradient sums suffice for a signed integral solution. Pick one such solution for each admissible residue of $t$ modulo $d_0$. Adding every normalized column once raises the index by $d_0$ and every coefficient by one. Eventually all coefficients are nonnegative.
+
+\head{When a general counting theorem applies}
+Here all columns are available and all targets are $t$. We give the reduction to Theorems 2.4 and 2.5 of Kuperberg, Lovett and Peled \cite{klp} to delineate the overlap. Let $V$ be the rational span of the quotient indicators on normalized columns. It contains the constants, and the centered indicator spaces for distinct pairs are mutually orthogonal by pairwise independence. Thus $r=\dim V=1+h(n-1)$. The indicators give an integer spanning set of sup norm one. Independent left multiplication of the rows acts transitively and permutes the indicators. The preceding signed calculation gives the divisibility condition at cardinality $nt$ exactly when $t\sigma_G=0$.
+
+For the dual space vary three rows between two values each, keeping the rest fixed. Push the eight alternating signs to normalized columns, adding coefficients at collisions. Every quotient ignores at least one of the three rows, so the resulting integer vector lies in $V^\perp$ and has $\ell^1$ norm at most eight. These vectors span $V^\perp$ over the rationals. Indeed, pull a function annihilating them back to $G^k$. All mixed differences in three distinct coordinates vanish. Expand evaluation in each coordinate as evaluation at 1 plus the difference from that evaluation. All terms involving at least three differences vanish. The remaining terms depend on at most two rows each. Average over simultaneous right translation, which preserves the pullback. Each one-row term becomes constant and each two-row term becomes a function of the quotient. This proves the span assertion.
+
+Consequently their size condition holds for an absolute constant $C$ when
+\[
+ n\min(t,d_0-t)\ge C r^6\log^6(16r).
+\]
+In this range their theorem gives existence for admissible $t$ and a count with relative error control. For fixed $k\ge8$ this includes densities bounded away from zero and one as $n$ grows. For fixed $3\le k\le7$ even the largest possible left side falls short eventually. This comparison concerns uniform demands without discards.
+
+\head{Scope}
+Neither this argument nor a character applied to these growing but short arrays yields square Hadamard matrices. The argument does not establish the independent random-list statement at inverse-log density. The numerical threshold for the sparse results remains out of reach. In particular we do not resolve any specific small exceptional orders.
+
+\section*{Role of AI}
+AI assisted the derivations, the literature search and the exposition under the author's direction. Process-separated AI reviews checked the proofs; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
+
+\begin{thebibliography}{99}\small
+\bibitem{klp} G. Kuperberg, S. Lovett and R. Peled, \href{https://arxiv.org/abs/1302.4295}{Probabilistic existence of regular combinatorial structures}, Theorems 2.4 and 2.5.
+\bibitem{luria} Z. Luria, \href{https://mathoverflow.net/questions/194467/}{Lower bound on the number of $k$-plexes in a Latin square}, MathOverflow, 21 January 2015.
+\bibitem{gl} R. Glebov and Z. Luria, \href{https://arxiv.org/abs/1506.00983}{On the maximum number of Latin transversals}.
+\bibitem{evans} A. B. Evans, \href{https://combinatorialpress.com/article/jcmcc/Volume\%201/vol-001-paper\%206.pdf}{Difference matrices, generalized Hadamard matrices and orthomorphism graphs of groups}.
+\bibitem{hp} M. Hall and L. J. Paige. Complete mappings of finite groups. \textit{Pacific Journal of Mathematics} \textbf{5} (1955), 541--549.
+\bibitem{wilcox} S. Wilcox. Reduction of the Hall--Paige conjecture to sporadic simple groups. \textit{Journal of Algebra} \textbf{321} (2009), 1407--1428.
+\bibitem{evansadm} A. B. Evans. The admissibility of sporadic simple groups. \textit{Journal of Algebra} \textbf{321} (2009), 105--116.
+\bibitem{bray} J. N. Bray, Q. Cai, P. J. Cameron, P. Spiga and H. Zhang. The Hall--Paige conjecture, and synchronization for affine and diagonal groups. \textit{Journal of Algebra} \textbf{545} (2020), 27--42.
+\bibitem{nil} S. Yu, T. Feng and M. Zhang, \href{https://doi.org/10.1007/s10623-024-01540-5}{A pair of orthogonal orthomorphisms of finite nilpotent groups}.
+\bibitem{am} A. M. Montgomery, \href{https://arxiv.org/abs/1607.08904}{Asymptotic enumeration of difference matrices over cyclic groups}, Theorem 2.
+\bibitem{mp} A. M\"uyesser and A. Pokrovskiy, \href{https://doi.org/10.1007/s00222-025-01328-x}{A random Hall--Paige conjecture}, especially the approach to absorption and the questions in Section 7.4.
+\bibitem{crs} L. S. Chandran, D. Rajendraprasad and N. Singh, \href{https://arxiv.org/abs/1402.3970}{arXiv:1402.3970}, Question 5.3.
+\bibitem{rone} B. Rone, \href{https://doi.org/10.5281/zenodo.25219748}{Infinite families of optimal five-column covering schemes over cyclic groups}, Section 7.
+\bibitem{mnols} F. Demirkale et al., \href{https://arxiv.org/abs/1512.00997}{The enumeration of cyclic MNOLS}.
+\bibitem{abelian} \href{https://doi.org/10.1016/j.disc.2022.113122}{A note on a pair of orthogonal orthomorphisms of cyclic groups}.
+\bibitem{emm} S. Eberhard, F. Manners and R. Mrazovi\'c, \href{https://doi.org/10.1016/j.aim.2022.108423}{An asymptotic for the Hall--Paige conjecture}.
+\end{thebibliography}
+\end{document}
