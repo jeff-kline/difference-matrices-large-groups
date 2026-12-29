@@ -16,3 +16,4 @@ public import DiffMat.Criteria
 public import DiffMat.Projection
 public import DiffMat.Balancing
 public import DiffMat.Iteration
+public import DiffMat.Spectrum

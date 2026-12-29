@@ -1,5 +1,6 @@
 import DiffMat
 
+#print axioms DiffMat.all_simple_indices
 #print axioms DiffMat.avg_const
 #print axioms DiffMat.avg_coordinate
 #print axioms DiffMat.avg_other
@@ -18,6 +19,9 @@ import DiffMat
 #print axioms DiffMat.charge_abelianization
 #print axioms DiffMat.codegree_bound
 #print axioms DiffMat.complement_index
+#print axioms DiffMat.constant_compatible
+#print axioms DiffMat.constant_fraction
+#print axioms DiffMat.constant_index
 #print axioms DiffMat.copies_index
 #print axioms DiffMat.correction_bijective
 #print axioms DiffMat.correction_bound
@@ -100,6 +104,8 @@ import DiffMat
 #print axioms DiffMat.shift_card
 #print axioms DiffMat.shift_partition
 #print axioms DiffMat.shifted_bijective
+#print axioms DiffMat.simple_middle
+#print axioms DiffMat.simple_necessary
 #print axioms DiffMat.simple_projection
 #print axioms DiffMat.simple_spectrum
 #print axioms DiffMat.simple_sylow

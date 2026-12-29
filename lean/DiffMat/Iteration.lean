@@ -108,14 +108,16 @@ def liftBan (K : Type v) (S : Set (Col m G)) : Set (Col m (G × K)) :=
 theorem lift_ban_fraction {S : Set (Col m G)} {s : ℕ}
     (hS : HasIndex (fun c : S => readCol c.val) s) (e : Edge m) (x : G) (y : K) :
     avg (banned (liftBan K S)) e (x, y) = s / degree m G := by
-  have h : (∑ c : Star e (x, y), banned (liftBan K S) c.val) =
-      ∑ p : Star e x × Star e y, banned S p.1.val := by
+  have hd : degree m (G × K) = degree m G * degree m K := by
+    rw [degree, degree, degree, Fintype.card_prod, Nat.cast_mul, mul_pow]
+  rw [avg, hd]
+  refine Eq.trans (b := (∑ p : Star e x × Star e y, banned S p.1.val) /
+    (degree m G * degree m K)) ?_ ?_
+  · congr 1
     apply Fintype.sum_equiv (splitStar e x y)
     intro c
     rfl
-  have hd : degree m (G × K) = degree m G * degree m K := by
-    rw [degree, degree, degree, Fintype.card_prod, Nat.cast_mul, mul_pow]
-  rw [avg, h, Fintype.sum_prod_type, hd]
+  rw [Fintype.sum_prod_type]
   simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, star_size,
     ← Finset.mul_sum, banned_sum hS]
   rw [mul_comm (degree m K), mul_div_mul_right _ _ (degree_pos m K).ne']
