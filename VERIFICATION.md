@@ -10,4 +10,4 @@ No result depends on a computer calculation. The evidence for the theorems is th
 
 `make paper` replaces `paper/main.pdf` with a rebuilt copy. It needs `pdflatex`, `glyphtounicode.tex` and the packages `amsmath`, `amssymb`, `amsthm`, `booktabs`, `microtype`, `fancyhdr`, `geometry`, `xcolor` and `hyperref`. It runs three passes and fails if the last log reports an undefined reference, an overfull box or a request to run LaTeX again. The recorded compiler is pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts).
 
-SHA-256 of `paper/main.pdf`: `e35d4e4f765baba97a2052fff88af743376c9180dc5b3bf6e20e2e337dd786cf`
+SHA-256 of `paper/main.pdf`: `a31a69385cd2dcd80f6bf28d6e08fa42bb18d89038633fab1f13be1ec3160d03`

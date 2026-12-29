@@ -1,23 +1,22 @@
 \begin{abstract}
 Write $k$ elements of a finite group $G$ in each column of an array, and for each pair of rows record the quotient of the two entries in every column. The array is a difference matrix of index $t$ if every pair of rows gives every group element exactly $t$ times. With three rows and $t=1$, existence is the Hall--Paige problem, posed in 1955 and since solved: such an array exists exactly when the Sylow $2$-subgroups of $G$ are trivial or noncyclic.
 
-We show that for large groups the same condition suffices for any fixed number of rows. Every large group that satisfies it therefore yields as many mutually orthogonal Latin squares, built from its own multiplication table, as we like.
+We show that for large groups the same condition suffices for any fixed number of rows. For every fixed number of squares, every sufficiently large group that satisfies the condition therefore supplies that many mutually orthogonal Latin squares, built from its own multiplication table.
 
-For larger $t$, fix $k\ge3$ and let $G$ be sufficiently large. A $k$-row difference matrix of index $t$ exists exactly when $t$ is even or $G$ satisfies the Hall--Paige condition. Multiplying a column on the right by a group element does not change its quotients. If we allow only one column from each such class, the answer is the same for every $t$ up to the obvious limit $|G|^{k-2}$. We also find the logarithm of the number of these arrays, for every $t$, with an error of $o(1)$ per column used or, past the halfway point, per column left out.
+For larger $t$, fix $k\ge3$ and let $G$ be sufficiently large. A $k$-row difference matrix of index $t$ exists exactly when $t$ is even or $G$ satisfies the Hall--Paige condition. Multiplying a column on the right by a group element does not change its quotients. If we allow only one column from each such class, the answer is the same for every $t$ up to the obvious limit $|G|^{k-2}$. We also find the logarithm of the number of such sets of column classes, for every $t$, with an error of $o(1)$ per column used or, past the halfway point, per column left out.
 
-The construction is flexible. At index one, every partial array with at most $\varepsilon_k|G|$ columns and no repeated quotient extends to a full one, where $\varepsilon_k>0$ depends only on $k$. We also show that, for each large order, a single Latin square has the largest possible number of $t$-plexes on the logarithmic scale for every $t$ at once. A $t$-plex is a set of cells that meets every row, column and symbol $t$ times.
+The construction is flexible. If $G$ satisfies the Hall--Paige condition, every partial index-one array with at most $\varepsilon_k|G|$ columns and no repeated quotient extends to a full one, where $\varepsilon_k>0$ depends only on $k$. We also show that, for each large order, a single Latin square has the largest possible number of $t$-plexes on the logarithmic scale for every $t$ at once. A $t$-plex is a set of cells that meets every row, column and symbol $t$ times.
 
-For $k\ge8$ and large $t$, existence and sharper counts already follow from a theorem of Kuperberg, Lovett and Peled. The results are asymptotic: we give no explicit bound on the order of the group.
+For $k\ge8$, when $t$ and $|G|^{k-2}-t$ are both at least $C_k|G|^5(\log|G|)^6$ for a suitable constant $C_k$, existence and sharper counts already follow from a theorem of Kuperberg, Lovett and Peled. The results are asymptotic: we give no explicit bound on the order of the group.
 \end{abstract}
 
 \section{Introduction}
 Let $G$ be a finite group and let $k\ge3$. A difference matrix of index $t$ is an array over $G$ with $k$ rows such that, for each pair of rows $i<j$, the quotients $g_ig_j^{-1}$ of the two entries in each column give every element of $G$ exactly $t$ times. At index one these arrays correspond to sets of $k-2$ pairwise orthogonal orthomorphisms of $G$, and they give $k-1$ mutually orthogonal Latin squares based on the multiplication table of $G$ \cite{evans}.
 
-For three rows and index one, existence is the Hall--Paige problem. Hall and Paige \cite{hp} conjectured in 1955 that the condition on the Sylow $2$-subgroups is sufficient. Wilcox \cite{wilcox}, Evans \cite{evansadm} and Bray et al.\ \cite{bray} proved it, and M\"uyesser and Pokrovskiy \cite{mp} gave a combinatorial proof for large groups. We show that for large groups the same condition is the only obstruction for any fixed number of rows (Corollary~\ref{dm}). At other indices a parity test decides existence (Theorem~\ref{all}).
+For three rows and index one, existence is the Hall--Paige problem. Hall and Paige \cite{hp} conjectured in 1955 that the condition on the Sylow $2$-subgroups is sufficient. Wilcox \cite{wilcox}, Evans \cite{evansadm} and Bray et al.\ \cite{bray} proved it, and M\"uyesser and Pokrovskiy \cite{mp} gave a combinatorial proof for large groups. We show that for large groups the same condition is the only obstruction for any fixed number of rows (Corollary~\ref{dm}). At other indices a parity test decides existence (Theorem~\ref{all}); its necessity is due to Drake \cite{drake}.
 
 The step from three rows to four changes the problem. A column with last entry 1 contributes
 \[
 (ab^{-1},ac^{-1},a,bc^{-1},b,c)
 \]
 to six lists that must all be completed at once. Specifying $a,b$ leaves $n$ possibilities in a group of order $n$, so the hypergraph on the six lists is no longer linear. We use two ways of changing one list while preserving all the others. For sparse targets we prepare a small auxiliary set before constructing most of the array. For dense targets we exchange present and absent columns after a random choice.
-

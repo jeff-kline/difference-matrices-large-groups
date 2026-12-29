@@ -6,8 +6,8 @@
 
 | Gate | Status | Evidence and limits |
 |---|---|---|
-| P1 · Prior work and credit | PENDING | [Search record](audit/P1-SEARCH-LOG.md). The closest works are Müyesser and Pokrovskiy (three rows, random lists, and the absorption strategy) and Kuperberg, Lovett and Peled (large uniform indices). |
-| A1 · Claims and evidence | PENDING | [Review record](audit/README.md). Process-separated AI reviews only; no independent human expert has examined the proofs. |
+| P1 · Prior work and credit | PENDING | [Search record](audit/P1-SEARCH-LOG.md), 29 December 2026. No earlier proof of the index-one result for all large groups was found in the sources searched. To be repeated within 7 days before a tag. The closest works are Müyesser and Pokrovskiy (three rows, random lists, and the absorption strategy) and Kuperberg, Lovett and Peled (large uniform indices). |
+| A1 · Claims and evidence | PENDING | [Review record](audit/README.md). The section reviews and one end-to-end reading found no unsupported step. A cold claims check of the final text is pending. Process-separated AI reviews only; no independent human expert has examined the proofs. |
 | R1 · Reproduction and archive | PARTIAL | [Build and evidence](VERIFICATION.md), [citation](CITATION.cff), [correction policy](CORRECTIONS.md) and [license](LICENSE). [Manifest](MANIFEST.sha256). There is no tag, archive or DOI. |
 
 **Prose.** The author has seen the title and abstract and approved their direction. Final approval of the text is pending.

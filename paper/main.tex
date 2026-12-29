@@ -51,12 +51,12 @@ We will also count full difference matrices with the last row normalized and col
 In particular the count is for unordered sets of normalized columns. Section~\ref{applications} gives the even cyclic application, where full index one is impossible.
 
 \head{Related work}
-Evans \cite{evans} relates difference matrices to cliques of orthomorphisms. At four rows there are detailed results even for individual groups, including the abelian case \cite{abelian} and work on nilpotent groups \cite{nil}. Our aim is uniformity over the group as its order grows. Montgomery \cite{am} counts arrays for a fixed cyclic group and growing index, allowing repetitions. His Theorem 2 also records the cyclic parity obstruction due to Drake. We estimate the logarithm for simple normalized sets. At three rows and index one, Eberhard, Manners and Mrazovi\'c \cite{emm} give much finer asymptotics.
+Evans \cite{evans} relates difference matrices to cliques of orthomorphisms. At four rows there are detailed results even for individual groups, including noncyclic abelian groups \cite{pan}, cyclic groups \cite{abelian} and work on nilpotent groups \cite{nil}. Our aim is uniformity over the group as its order grows. Montgomery \cite{am} counts arrays for a fixed cyclic group and growing index, allowing repetitions. Drake \cite[Theorem~1.10]{drake} proved the necessity of the parity condition for every group of even order with cyclic Sylow $2$-subgroup. His three-row obstruction applies to any three rows of the array. We estimate the logarithm for simple normalized sets. At three rows and index one, Eberhard, Manners and Mrazovi\'c \cite{emm} give much finer asymptotics.
 
 The general theorem of Kuperberg, Lovett and Peled \cite{klp} already covers some large uniform indices. We detail the overlap in Section~\ref{applications}. The small indices, in particular $t=1$, are outside the size bound in that theorem.
 
 \head{Method and credit}
-The use of absorption with pairs of a prescribed sum in $A$ follows the approach of M\"uyesser and Pokrovskiy \cite{mp}. We give the needed constructions below. The additional issue at $k\ge4$ is repeated labels outside a chosen star of row pairs. We separate the operations that could create these repetitions. Our dense version chooses small reserves \emph{after} the lists and bans are specified. A bounded correction to uniform column weights handles the rest. We do not assume a random-list theorem.
+The use of absorption with pairs of a prescribed sum in $A$ follows the approach of M\"uyesser and Pokrovskiy \cite{mp}. For three rows, Kline \cite[Theorem~1]{threshold} allows larger deletions from the three lists with a local bound on forbidden cells. For $k\ge4$, matching all $\binom{k}{2}$ quotient lists simultaneously introduces a difficulty. Labels outside a chosen star of row pairs can repeat. We separate the operations that could create these repetitions. Our dense version chooses small reserves \emph{after} the lists and bans are specified. A bounded correction to uniform column weights handles the rest. We do not assume a random-list theorem.
 
 \section{Balancing the remaining columns}\label{weights}
 Fix the lists and bans before sampling any reserve. We will prove existence separately for each such instance. We never require the same reserve to work for every choice of bans. Write $d_0=n^{k-2}$. A uniform full column gives independent uniform labels on any forest of row pairs, by choosing potentials at roots and solving on each tree. Thus each label is in $d_0$ columns and two labels in distinct parts are in exactly $d_0/n$ common columns.
@@ -113,7 +113,7 @@ Use all before-columns for $X$, all after-columns for $Y$. Each cycle uses preci
 \end{proof}
 
 \begin{lemma}\label{slots}
-Given $N$ disjoint option units and $N$ additional disjoint spare units in the same part, all of the same size and image sum, fix $0\le l\le N$. One can choose $O(Nh^2 k\log n)$ auxiliary vertices so as to accept all spares and any $l$ of the original units together. Without spares one can accept all but any one of $N\ge1$ units at cost $O(Nhk\log n)$.
+Assume the standing $o(n/h)$ bound on additional forbidden vertices throughout the construction, including all terminals and previously chosen auxiliaries. Given $N$ disjoint option units and $N$ additional disjoint spare units in the same part, all of the same size and image sum, fix $0\le l\le N$. One can choose $O(Nh^2 k\log n)$ auxiliary vertices so as to accept all spares and any $l$ of the original units together. Without spares one can accept all but any one of $N\ge1$ units at cost $O(Nhk\log n)$.
 \end{lemma}
 \begin{proof}
 For the last assertion use Lemma~\ref{binary} on every consecutive pair along a path, with disjoint auxiliaries. To omit option $j$ take the left unit on links before $j$ and the right unit on links from $j$ onward.
@@ -213,7 +213,7 @@ Let $B$ consist of all $P_e$, spares and internal auxiliaries. The construction 
 vertices, since there are $O(hqn)$ units and \eqref{growth} holds. For instance $h|B|/n=O(k^9 L^{-5})=o(1)$ and $hL|B|/n=O(k^9 L^{-4})=o(1)$. These estimates verify the extra-exclusion allowance in Section~\ref{switch} and the error bounds for counting. The spares and switch interiors were chosen directly in the original dense lists, avoiding earlier reservations. Only the hole positions undergo random thinning. Every feasible hole family can be removed from $B$ leaving a perfect matching. Such a family has $m$ vertices per part with sum vector $(m/2)d\in\grad$. By nonvacuity, $B$ is itself compatible. No auxiliary vertices outside $P_e$ need to serve as holes.
 
 \section{Matching down to the required remainder}\label{greedy}
-Outside $B$ there are $M\ge(1-2\eps_k)n$ retained labels per part by \eqref{cost}. Apply Lemma~\ref{balance}. Starting with these fixed weights, repeatedly sample a remaining column proportionally to its weight and delete its vertices. We show that with probability tending to one this process can take $M-T$ steps. The proof tracks degrees only.
+By \eqref{cost}, $|B|/n=O(k^7L^{-5})=o(\eps_k)$ since $\eps_k^{-1}=O(k^6)$ and \eqref{growth} gives $k^{13}=o(L^2)$. Thus outside $B$ there are $M\ge(1-2\eps_k)n$ retained labels per part. Apply Lemma~\ref{balance}. Starting with these fixed weights, repeatedly sample a remaining column proportionally to its weight and delete its vertices. We show that with probability tending to one this process can take $M-T$ steps. The proof tracks degrees only.
 
 After $i$ steps put $u=(M-i)/M$, $b=Mu$ and $d=nu^{h-1}$. Until the target, $b,d=n^{1-o(1)}$ since $h(H+8)\log L=o(\log n)$. For each active vertex track its weighted degree minus $d$, freezing the old error on the step that removes the vertex. Stop at the first maximum absolute error $\Delta>n^{0.9}$ or the target. Before this stop the total remaining weight is $b(d+O(\Delta))$ by summing over one part. Every active vertex has removal probability $b^{-1}(1+O(\Delta/d))$ and every distinct pair has joint removal probability at most $4/(bd)$ by the codegree bound.
 
@@ -348,21 +348,24 @@ Neither this argument nor a character applied to these growing but short arrays 
 AI assisted the derivations, the literature search and the exposition under the author's direction. Process-separated AI reviews checked the proofs; they are not independent expert peer review, and no independent human expert has examined the proofs. The release repository records the sources, the reviews and their dispositions.
 
 \begin{thebibliography}{99}\small
-\bibitem{klp} G. Kuperberg, S. Lovett and R. Peled, \href{https://arxiv.org/abs/1302.4295}{Probabilistic existence of regular combinatorial structures}, Theorems 2.4 and 2.5.
+\bibitem{drake} D. A. Drake. \href{https://doi.org/10.4153/CJM-1979-062-1}{Partial $\lambda$-geometries and generalized Hadamard matrices over groups}. \textit{Canadian Journal of Mathematics} \textbf{31} (1979), 617--627.
+\bibitem{pan} R. Pan and Y. Chang. \href{https://doi.org/10.1016/j.disc.2015.10.028}{A note on difference matrices over noncyclic finite abelian groups}. \textit{Discrete Mathematics} \textbf{339} (2016), 822--830.
+\bibitem{threshold} J. Kline. \href{https://doi.org/10.5281/zenodo.25734231}{Sharp deletion thresholds for group multiplication tables}. Zenodo, version 1.1.0 (2026).
+\bibitem{klp} G. Kuperberg, S. Lovett and R. Peled, \href{https://arxiv.org/abs/1302.4295}{Probabilistic existence of regular combinatorial structures}. \textit{Geometric and Functional Analysis} \textbf{27} (2017), 919--972.
 \bibitem{luria} Z. Luria, \href{https://mathoverflow.net/questions/194467/}{Lower bound on the number of $k$-plexes in a Latin square}, MathOverflow, 21 January 2015.
-\bibitem{gl} R. Glebov and Z. Luria, \href{https://arxiv.org/abs/1506.00983}{On the maximum number of Latin transversals}.
-\bibitem{evans} A. B. Evans, \href{https://combinatorialpress.com/article/jcmcc/Volume\%201/vol-001-paper\%206.pdf}{Difference matrices, generalized Hadamard matrices and orthomorphism graphs of groups}.
+\bibitem{gl} R. Glebov and Z. Luria, \href{https://arxiv.org/abs/1506.00983}{On the maximum number of Latin transversals}. \textit{Journal of Combinatorial Theory, Series A} \textbf{141} (2016), 136--146.
+\bibitem{evans} A. B. Evans, \href{https://combinatorialpress.com/article/jcmcc/Volume\%201/vol-001-paper\%206.pdf}{Difference matrices, generalized Hadamard matrices and orthomorphism graphs of groups}. \textit{Journal of Combinatorial Mathematics and Combinatorial Computing} \textbf{1} (1987), 97--105.
 \bibitem{hp} M. Hall and L. J. Paige. Complete mappings of finite groups. \textit{Pacific Journal of Mathematics} \textbf{5} (1955), 541--549.
 \bibitem{wilcox} S. Wilcox. Reduction of the Hall--Paige conjecture to sporadic simple groups. \textit{Journal of Algebra} \textbf{321} (2009), 1407--1428.
 \bibitem{evansadm} A. B. Evans. The admissibility of sporadic simple groups. \textit{Journal of Algebra} \textbf{321} (2009), 105--116.
 \bibitem{bray} J. N. Bray, Q. Cai, P. J. Cameron, P. Spiga and H. Zhang. The Hall--Paige conjecture, and synchronization for affine and diagonal groups. \textit{Journal of Algebra} \textbf{545} (2020), 27--42.
-\bibitem{nil} S. Yu, T. Feng and M. Zhang, \href{https://doi.org/10.1007/s10623-024-01540-5}{A pair of orthogonal orthomorphisms of finite nilpotent groups}.
-\bibitem{am} A. M. Montgomery, \href{https://arxiv.org/abs/1607.08904}{Asymptotic enumeration of difference matrices over cyclic groups}, Theorem 2.
-\bibitem{mp} A. M\"uyesser and A. Pokrovskiy, \href{https://doi.org/10.1007/s00222-025-01328-x}{A random Hall--Paige conjecture}, especially the approach to absorption and the questions in Section 7.4.
-\bibitem{crs} L. S. Chandran, D. Rajendraprasad and N. Singh, \href{https://arxiv.org/abs/1402.3970}{arXiv:1402.3970}, Question 5.3.
-\bibitem{rone} B. Rone, \href{https://doi.org/10.5281/zenodo.25219748}{Infinite families of optimal five-column covering schemes over cyclic groups}, Section 7.
-\bibitem{mnols} F. Demirkale et al., \href{https://arxiv.org/abs/1512.00997}{The enumeration of cyclic MNOLS}.
-\bibitem{abelian} \href{https://doi.org/10.1016/j.disc.2022.113122}{A note on a pair of orthogonal orthomorphisms of cyclic groups}.
-\bibitem{emm} S. Eberhard, F. Manners and R. Mrazovi\'c, \href{https://doi.org/10.1016/j.aim.2022.108423}{An asymptotic for the Hall--Paige conjecture}.
+\bibitem{nil} S. Yu, T. Feng and M. Zhang, \href{https://doi.org/10.1007/s10623-024-01540-5}{A pair of orthogonal orthomorphisms of finite nilpotent groups}. \textit{Designs, Codes and Cryptography} \textbf{93} (2025), 645--665.
+\bibitem{am} A. M. Montgomery, \href{https://arxiv.org/abs/1607.08904}{Asymptotic enumeration of difference matrices over cyclic groups}. \textit{Combinatorics, Probability and Computing} \textbf{27} (2018), 84--109.
+\bibitem{mp} A. M\"uyesser and A. Pokrovskiy, \href{https://doi.org/10.1007/s00222-025-01328-x}{A random Hall--Paige conjecture}. \textit{Inventiones Mathematicae} \textbf{240} (2025), 779--867.
+\bibitem{crs} L. S. Chandran, D. Rajendraprasad and N. Singh, \href{https://doi.org/10.46298/dmtcs.2074}{On additive combinatorics of permutations of $\mathbb Z_n$}. \textit{Discrete Mathematics \& Theoretical Computer Science} \textbf{16}(2) (2014), 35--40, Question 4.3 (\href{https://arxiv.org/abs/1402.3970}{preprint}, Question 5.3).
+\bibitem{rone} B. Rone, \href{https://doi.org/10.5281/zenodo.25219748}{Infinite families of optimal five-column covering schemes over cyclic groups}. Zenodo (2026), Section 7.
+\bibitem{mnols} F. Demirkale, D. M. Donovan, J. I. Kokkala and T. G. Marbach. \href{https://doi.org/10.1002/jcd.21647}{The enumeration of cyclic mutually nearly orthogonal Latin squares}. \textit{Journal of Combinatorial Designs} \textbf{27} (2019), 265--276.
+\bibitem{abelian} M. Zhang, T. Feng and X. Wang. \href{https://doi.org/10.1016/j.disc.2022.113122}{A note on a pair of orthogonal orthomorphisms of cyclic groups}. \textit{Discrete Mathematics} \textbf{346} (2023), 113122.
+\bibitem{emm} S. Eberhard, F. Manners and R. Mrazovi\'c, \href{https://doi.org/10.1016/j.aim.2022.108423}{An asymptotic for the Hall--Paige conjecture}. \textit{Advances in Mathematics} \textbf{404} (2022), 108423.
 \end{thebibliography}
 \end{document}
