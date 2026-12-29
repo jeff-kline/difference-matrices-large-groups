@@ -1,8 +1,8 @@
 # Release record
 
-**Current verdict: ADMITTED for version 1.0.0**, 29 December 2026 (UTC). Version 1.1.0 is a release candidate and is not yet admitted. Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness or priority, and it is not peer review.
+**Current verdict: ADMITTED.** Version 1.1.0, 29 December 2026 (UTC). Version 1.0.0 was admitted on the same day. Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness or priority, and it is not peer review.
 
-## Version 1.1.0 (release candidate)
+## Version 1.1.0
 
 29 December 2026 (UTC). This version adds Lean 4 proofs of parts of the paper, a short section on them in the paper and in the README, and a credit to an existing formal proof of the Hall–Paige theorem. No theorem or proof in the paper changed. The title and the abstract are unchanged. The Lean code is the branch `lean` at commit 7a9e76a, merged into this version.
 
@@ -12,7 +12,14 @@
 |---|---|---|
 | P1 · Prior work and credit | PASS, bounded | [Rescan](audit/P1-RESCAN-v1.1.md), 29 December 2026. It found AxiomMath's Lean proof of the Hall–Paige theorem, now credited. The version makes no new claim of priority. |
 | A1 · Claims and evidence | PASS, AI-reviewed | A fresh Codex examiner compared the Lean definitions and statements, and every passage about Lean, with the Lean source and the paper: [first pass](audit/reviews/lean-fidelity-codex-statements.md), [report](audit/reviews/lean-fidelity-codex.md), [dispositions](audit/lean-prose-check.md). It found no defect in the statements it examined and four faults of wording, all corrected. It did not audit every formal proof line by line; the Lean kernel checks those. Theorems 3 and 4 enter the formal results as assumptions. The README table gives `yes` only for Lemma 6 and, assuming Theorem 4, Corollary 5. |
-| R1 · Reproduction and archive | PENDING the tag | CI run [52440332744](https://github.com/jeff-kline/difference-matrices-large-groups/actions/runs/52440332744) on 7a9e76a passed; its axiom report is [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt). The released commit changes only the version number in `lean/`; its own CI run is required before the tag. `make verify` and `make paper` pass on a clean extraction of the candidate, and the rebuilt PDF is byte-identical to the committed one. The archive is checked after the tag. |
+| R1 · Reproduction and archive | PASS | CI run [52440332744](https://github.com/jeff-kline/difference-matrices-large-groups/actions/runs/52440332744) on 7a9e76a passed; its axiom report is [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt). Run [52443546793](https://github.com/jeff-kline/difference-matrices-large-groups/actions/runs/52443546793) built the tagged commit 07e642e, which changes only the version number in `lean/`, before the tag, and gave the same axiom report. `make verify` (83 files) and `make paper` pass on the extracted Zenodo archive, and the PDF is byte-identical to the tagged one. `make lean` was not run on the author's laptop; the CI runs are the same build. |
+
+**Publication.**
+- GitHub published v1.1.0 on 29 December 2026 at 03:49 UTC. The annotated tag `v1.1.0` (tag object 544cbef, tagger the author's GitHub noreply identity) points to commit 07e642e605a5973e39f80798eb32a1c2a73eca36. [Release](https://github.com/jeff-kline/difference-matrices-large-groups/releases/tag/v1.1.0)
+- Zenodo record 25737881: version DOI [10.5281/zenodo.25737881](https://doi.org/10.5281/zenodo.25737881), registered 03:50 UTC, all versions [10.5281/zenodo.25736112](https://doi.org/10.5281/zenodo.25736112). Title, creator, version v1.1.0, date, license GPL-3.0 and concept record match, and the version DOI resolves.
+- The Zenodo file `jeff-kline/difference-matrices-large-groups-v1.1.0.zip` (617440 bytes, MD5 0abe5f30c539d508b73808670c96a4f7, SHA-256 3d8261baff3ff4ce58c3fecf40f78818be072d0fa75bf8918d62d7ffa8de95ce) is byte-identical to the GitHub `zipball/v1.1.0`.
+- `make verify` and `make paper` pass on the extracted Zenodo archive, and the PDF is byte-identical to the tagged one (SHA-256 800c40189671f1e742a4ede278ff38db8e046cfdbdbd7de6b95ab5edf74cb905).
+- Site entry: not yet updated for version 1.1.0.
 
 ## Version 1.0.0: Difference matrices of every index over large finite groups
 
