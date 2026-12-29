@@ -11,4 +11,6 @@ The examiner found no defect in the statements it examined, agreed with every ro
 | 3 | README, *What is new*: "the counts" should be "the logarithmic counts", since both endpoint counts are formalized | Fixed; the recheck calls it resolved. |
 | 4 | Paper, *Formal verification*: the inequality between the margins of Theorems 3 and 4 was missing, then attached to the wrong case | Fixed in two steps. The text now states which assumption serves which case. |
 
-@CLOSURE@
+Codex compared the final wording of findings 2 and 4 at commit 40a7205 and reported all four findings closed.
+
+Verdict: CLEAN
