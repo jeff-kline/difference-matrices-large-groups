@@ -1,3 +1,3 @@
 module
 
-public import DiffMat.Smoke
+public import DiffMat.Theorems
