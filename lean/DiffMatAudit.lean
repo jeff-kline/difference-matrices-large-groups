@@ -1,7 +1,12 @@
 import DiffMat
 
+#print axioms DiffMat.avg_const
+#print axioms DiffMat.avg_other
+#print axioms DiffMat.avg_sub
+#print axioms DiffMat.avg_total
 #print axioms DiffMat.blocks_correct
 #print axioms DiffMat.capacity
+#print axioms DiffMat.change_label
 #print axioms DiffMat.charge
 #print axioms DiffMat.charge_abelianization
 #print axioms DiffMat.complement_index
@@ -11,6 +16,8 @@ import DiffMat
 #print axioms DiffMat.count_zero
 #print axioms DiffMat.cyclic_product
 #print axioms DiffMat.cyclic_sylow_obstruction
+#print axioms DiffMat.degree_pos
+#print axioms DiffMat.edge_ne
 #print axioms DiffMat.empty_index
 #print axioms DiffMat.even_sum_exponents
 #print axioms DiffMat.exists_index
@@ -38,7 +45,9 @@ import DiffMat
 #print axioms DiffMat.one_simple
 #print axioms DiffMat.orthogonal
 #print axioms DiffMat.orthomorphisms
+#print axioms DiffMat.pair_degree
 #print axioms DiffMat.pair_product
+#print axioms DiffMat.pair_uniform
 #print axioms DiffMat.parity_necessary
 #print axioms DiffMat.partial_simple
 #print axioms DiffMat.power_two_order
@@ -49,6 +58,7 @@ import DiffMat
 #print axioms DiffMat.product_square
 #print axioms DiffMat.product_trivial_of_odd
 #print axioms DiffMat.project_one
+#print axioms DiffMat.projection_simple
 #print axioms DiffMat.read_norm
 #print axioms DiffMat.repeated_spectrum
 #print axioms DiffMat.repeated_sylow
@@ -60,11 +70,15 @@ import DiffMat
 #print axioms DiffMat.shift_card
 #print axioms DiffMat.shift_partition
 #print axioms DiffMat.shifted_bijective
+#print axioms DiffMat.simple_projection
 #print axioms DiffMat.simple_spectrum
 #print axioms DiffMat.simple_sylow
 #print axioms DiffMat.simple_to_set
+#print axioms DiffMat.small_even_projection
 #print axioms DiffMat.solution_equiv
+#print axioms DiffMat.spare_row
 #print axioms DiffMat.square_ratio
+#print axioms DiffMat.star_size
 #print axioms DiffMat.sylow_even
 #print axioms DiffMat.sylow_index_odd
 #print axioms DiffMat.sylow_min_fac

@@ -41,7 +41,7 @@ theorem cyclic_product {G : Type u} [CommGroup G] [Fintype G]
     exact Fin.ext (pow_injOn_Iio_orderOf i.isLt j.isLt h)
   have hprod : (∏ i : Fin (orderOf x), x ^ i.val) = ∏ g : G, g :=
     Fintype.prod_equiv (Equiv.ofBijective f hf) _ _ (fun _ => rfl)
-  rw [← hprod, Finset.prod_pow_eq_pow_sum, ← orderOf_dvd_iff_pow_eq_one]
+  rw [← hprod, Finset.prod_pow_eq_pow_sum, ne_eq, ← orderOf_dvd_iff_pow_eq_one]
   exact even_sum_exponents (ho.symm ▸ Nat.card_pos (α := G)) (ho.symm ▸ he)
 
 end DiffMat
