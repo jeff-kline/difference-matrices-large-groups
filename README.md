@@ -22,7 +22,7 @@ For three rows and index one, existence is the Hall–Paige theorem ([Wilcox](ht
 - **Every index (Theorem 1).** A difference matrix of index $t$ exists exactly when $t$ is even or $G$ satisfies the Hall–Paige condition. With columns distinct up to common right multiplication, this holds for every $0\le t\le n^{k-2}$. For $0<t<n^{k-2}$, whenever such sets of column classes exist, the logarithm of their number is determined with error $o(n\min(t,n^{k-2}-t))$.
 - **Unequal frequencies (Theorems 2 and 3).** The quotient frequencies may differ from one label to another. For compatible demands (equal totals and consistent sums in the abelianization), there are two results. If in each part the frequencies are close on average to one positive integer, a multiset of columns realizes them, and the columns can be made distinct when no frequency is too large. If a single choice of fractional column weights, bounded away from 0 and 1, meets all of them, distinct columns realize them once $n^{k-2}$ is large, even for a fixed group with many rows. The second case uses four-column exchanges and no absorption.
 - **Latin squares (Sections 12 and 13).** For each large order one explicit Latin square attains the maximum number of $t$-plexes on the logarithmic scale, for every $t$. For even cyclic groups, families of mutually nearly orthogonal cyclic Latin squares of any fixed size exist at every large even order.
-- **Formal verification.** Lemma 6, Corollary 5 with Theorem 4 as an assumption, and parts of Theorem 1 are formalized in Lean 4. Theorem 4, the main existence step, is not. See [Formal verification](#formal-verification).
+- **Formal verification.** Lemma 6 is formalized in Lean 4. So are Corollary 5 and the existence part of Theorem 1, with Theorem 4 and the existence part of Theorem 3 as assumptions. Theorems 3 and 4 themselves and the counts are not formalized. See [Formal verification](#formal-verification).
 
 Not new: necessity of the parity condition, for all groups, is due to [Drake](https://doi.org/10.4153/CJM-1979-062-1) (Theorem 1.10). For groups satisfying the Hall–Paige condition, existence at every index follows directly from index one (Section 2). The absorption strategy follows Müyesser and Pokrovskiy. For fixed $k\ge8$ and indices that pass the parity test, when $t$ and $n^{k-2}-t$ are both at least $C_kn^5(\log n)^6$ for a suitable constant $C_k$, existence and sharper counts follow from Kuperberg, Lovett and Peled. Novelty is claimed only relative to the sources searched; see [the prior-work record](audit/P1-SEARCH-LOG.md).
 
@@ -40,33 +40,31 @@ Sections 2 and 13 of the paper give the comparison in full.
 
 ## Formal verification
 
-The Lean 4 proofs are in [`lean/`](lean/) and use the library Mathlib. The CI build compiles every Lean file there. The files contain no `sorry` (Lean's marker for a missing proof), and the [axiom report](evidence/lean-axioms.txt) for 106 listed declarations shows no axioms beyond Lean's three standard ones, `propext`, `Classical.choice` and `Quot.sound`.
+The Lean 4 proofs are in [`lean/`](lean/) and use the library Mathlib. The CI build compiles every Lean file there. The files contain no `sorry` (Lean's marker for a missing proof), and the [axiom report](evidence/lean-axioms.txt) for 124 listed declarations shows no axioms beyond Lean's three standard ones, `propext`, `Classical.choice` and `Quot.sound`.
 
 | Result | Proof in the paper | Formalized in Lean 4 |
 |---|---|---|
 | Lemma 6 (balancing the column weights) | yes | yes |
 | Corollary 5 (index one and extension) | yes | yes, assuming Theorem 4 |
-| Theorem 1 (every index) | yes | partial: necessity, the endpoints and, assuming Theorem 4, part of existence (see below) |
-| Theorem 4 (matching lists) | yes | partial: Lemma 6, one step of the proof (see below) |
-| Theorems 10 and 14; Corollary 13 | yes | partial: Lemma 6, one step of each proof (see below) |
+| Theorem 1 (every index) | yes | partial: necessity; the count at both endpoints; existence at every index, assuming Theorem 4 and the existence part of Theorem 3 (see below) |
 | Corollary 12 (dense indices) | yes | partial: necessity (see below) |
-| Theorems 2 and 3; Lemmas 7, 8, 9 and 11; Corollary 15 | yes | no |
+| Theorems 2, 3, 4, 10 and 14; Corollaries 13 and 15; Lemmas 7, 8, 9 and 11 | yes | no |
 
-Lean does not prove Theorem 4, on which existence at index one rests, or the logarithmic counts. Their proofs use absorption, random choices and entropy estimates. Formalizing them was outside the budget for this release.
+Lean does not prove Theorem 4, on which existence at index one rests, or Theorem 3, or the logarithmic counts. Their proofs use absorption, random choices and entropy estimates. Formalizing them was outside the budget for this release.
 
 The [review record](audit/README.md) identifies which proofs the AI examiners checked. No independent human expert has examined them.
 
 Below, $n=|G|$ and $k=m+2$ is the number of rows, so $n^{k-2}$ is `Fintype.card G ^ m`. All names are in the namespace `DiffMat`.
 
-- **How Theorem 4 enters.** `ListPrinciple b B` says that every compatible family of lists of one common size, at least $n-b$, has a perfect matching that avoids the set $B$ of forbidden columns. It is a hypothesis of the theorems that need it. Theorem 4 says that it holds for large $n$ when $b\le\varepsilon_kn$ and $B$ meets the local bound.
-- **Lemma 6.** `balance_lists` gives the weights, with degree $n$, codegree at most 2 and relative error at most $2h\theta/(1-2h\theta)$, where the paper writes $O(h\theta)$. It holds at every order. `paper_epsilon` checks that the paper's $\varepsilon_k$ satisfies its numerical condition. The proof inverts the correction by finite-dimensional linear algebra instead of the paper's convergent series.
+- **How Theorems 3 and 4 enter.** They are hypotheses of the theorems that need them, stated for one group at a time. `ListPrinciple b B`: every compatible family of lists of one common size, at least $n-b$, has a perfect matching that avoids the set $B$ of forbidden columns. `BannedSupply` is the case of full lists, for every $B$ that contains at most a fraction $\varepsilon$ of the columns through each label. `InteriorSupply` is the existence part of Theorem 3 with no columns discarded: every compatible demand that is met by one choice of column weights in $[\alpha,1-\alpha]$ is met by a set of distinct columns. Theorems 3 and 4 say that these hold for large $n$, with $\varepsilon=\varepsilon_k$ and $\alpha=n^{-(k-2)/64}$.
+- **Lemma 6.** `balance_lists` gives the weights, with degree $n$, codegree at most 2 and relative error at most $2h\theta/(1-2h\theta)$, where the paper writes $O(h\theta)$. It holds at every order. `paper_epsilon` checks that the paper's $\varepsilon_k$ satisfies its numerical condition. The proof inverts the correction by finite-dimensional linear algebra instead of the paper's convergent series. The proofs of Theorems 4, 10 and 14 and Corollary 13 also use Lemma 6, but those results are not formalized.
 - **The Hall–Paige condition.** `hall_paige_iff`: for every finite group, the Sylow $2$-subgroups are trivial or noncyclic exactly when the product of the images of all group elements in the abelianization is the identity.
 - **Corollary 5, assuming Theorem 4.** `index_one_sylow` is the criterion and `extend_partial` the extension of partial arrays. The necessity half of the criterion needs no assumption. The existence half applies Theorem 4 directly to full lists.
 - **Theorem 1, with no assumption.** `parity_necessary` and `capacity` give both necessary conditions, at every order. `count_zero`, `count_full` and `count_symmetry` give one solution at each endpoint and $Z_t=Z_{n^{k-2}-t}$. `simple_spectrum` obtains every $0\le t\le n^{k-2}$ from one index-one array.
-- **Theorem 1, assuming Theorem 4.** `simple_sylow`: if $G$ satisfies the Hall–Paige condition, arrays with distinct column classes exist exactly for $0\le t\le n^{k-2}$. `repeated_sylow`: with repeated columns allowed, index $t$ exists exactly when $t$ is even or $G$ satisfies the condition; this assumes Theorem 4 also for the product of $G$ with a group of order two. `small_even_projection`: for $n$ even, distinct column classes at every even index below $k$, and at the complementary indices.
-- **Latin squares.** `latin`, `orthogonal` and `orthomorphisms` turn an index-one array into $k-1$ mutually orthogonal Latin squares and into $k-2$ orthomorphisms of the kind described in Section 13.
-- **Theorems 4, 10 and 14, Corollaries 12 and 13.** The proofs of Theorems 4, 10 and 14 and Corollary 13 use Lemma 6 or the linear inverse in it, which is `correction_bijective`. For Corollary 12, Lean proves only that the parity and capacity conditions are necessary.
-- **Not formalized:** Theorem 4 beyond Lemma 6; existence with distinct column classes at the remaining even indices for groups that fail the Hall–Paige condition; every logarithmic count; Theorems 2 and 3; Lemmas 7, 8, 9 and 11; and Corollary 15.
+- **Theorem 1, existence with distinct column classes.** `all_simple_indices`: index $t$ exists exactly when $t\le n^{k-2}$ and either $t$ is even or $G$ satisfies the Hall–Paige condition. It assumes Theorem 4 for $G$ and for its product with a group of order two, `InteriorSupply` for $G$, and $\alpha\le\varepsilon$, which holds for large $n$. If $G$ satisfies the condition, Theorem 4 for $G$ is enough (`simple_sylow`). Otherwise Theorem 4 for the product gives the even indices near both ends, two layers at a time (`even_tail`), and Theorem 3 gives the middle. This argument does not use Theorem 2, which the paper's proof uses in part of the range.
+- **Theorem 1, existence with repeated columns.** `repeated_sylow`: index $t$ exists exactly when $t$ is even or $G$ satisfies the condition, assuming Theorem 4 for $G$ and for its product with a group of order two.
+- **Corollary 12.** Lean proves only that the parity and capacity conditions are necessary. Its range of indices is wider than the one in which `all_simple_indices` can apply Theorem 3, and its number of rows may grow without restriction.
+- **Latin squares.** `latin`, `orthogonal` and `orthomorphisms` turn an index-one array into $k-1$ mutually orthogonal Latin squares and into $k-2$ orthomorphisms of the kind described in Section 13. Corollary 15 itself is not formalized.
 
 ## What the theorems do not say
 

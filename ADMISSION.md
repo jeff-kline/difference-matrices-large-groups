@@ -1,8 +1,20 @@
 # Release record
 
-**Current verdict: ADMITTED.** Version 1.0.0, 29 December 2026 (UTC). Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness or priority, and it is not peer review.
+**Current verdict: ADMITTED for version 1.0.0**, 29 December 2026 (UTC). Version 1.1.0 is a release candidate and is not yet admitted. Jeffery Kline. Independent expert review is pending. Admission under the [public research standard](https://jeff-kline.github.io/posts/research-program/index.html) is a release decision. It does not certify correctness or priority, and it is not peer review.
 
-## Difference matrices of every index over large finite groups
+## Version 1.1.0 (release candidate)
+
+29 December 2026 (UTC). This version adds Lean 4 proofs of parts of the paper, a short section on them in the paper and in the README, and a credit to an existing formal proof of the Hall–Paige theorem. No theorem or proof in the paper changed. The title and the abstract are unchanged. The Lean code is the branch `lean` at commit 7a9e76a, merged into this version.
+
+**Prose.** @PROSE@
+
+| Gate | Status | Evidence and limits |
+|---|---|---|
+| P1 · Prior work and credit | PASS, bounded | [Rescan](audit/P1-RESCAN-v1.1.md), 29 December 2026. It found AxiomMath's Lean proof of the Hall–Paige theorem, now credited. The version makes no new claim of priority. |
+| A1 · Claims and evidence | @A1@ | @A1TEXT@ |
+| R1 · Reproduction and archive | @R1@ | CI run [52440332744](https://github.com/jeff-kline/difference-matrices-large-groups/actions/runs/52440332744) on 7a9e76a passed; its axiom report is [`evidence/lean-axioms.txt`](evidence/lean-axioms.txt). @R1TEXT@ |
+
+## Version 1.0.0: Difference matrices of every index over large finite groups
 
 | Gate | Status | Evidence and limits |
 |---|---|---|

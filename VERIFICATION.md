@@ -1,6 +1,6 @@
 # Verification
 
-No result depends on a computer calculation. The evidence for the theorems is the proofs in the paper. AI systems reviewed the proofs in contexts separate from the ones that wrote them, and [audit/README.md](audit/README.md) lists what each review covered, what it found and what was changed. No independent human expert has examined them.
+No result depends on a computer calculation. The evidence for the theorems is the proofs in the paper; parts of them are also checked in Lean, as described below. AI systems reviewed the proofs in contexts separate from the ones that wrote them, and [audit/README.md](audit/README.md) lists what each review covered, what it found and what was changed. No independent human expert has examined them.
 
 ## Files
 
@@ -10,6 +10,12 @@ No result depends on a computer calculation. The evidence for the theorems is th
 
 `make paper` replaces `paper/main.pdf` with a rebuilt copy. It needs `pdflatex`, `glyphtounicode.tex` and the packages `amsmath`, `amssymb`, `amsthm`, `booktabs`, `microtype`, `fancyhdr`, `geometry`, `xcolor` and `hyperref`. It runs three passes and fails if the last log reports an undefined reference, an overfull box or a request to run LaTeX again. The recorded compiler is pdfTeX 3.141592653-2.6-1.40.22 (TeX Live 2021/MacPorts).
 
-SHA-256 of `paper/main.pdf`: `bc0a9c5ffcae0f59abb71db40dc03fa8aedb1df993c83932a375b59ad3899e12`
+SHA-256 of `paper/main.pdf`, version 1.1.0: `26f1b1cc4521904c66e6ae2ba9ed73721a56740d89644078368c4d52f2ca8a37`
 
-This living PDF differs from the tagged one only in its title block, which now shows the version, the DOI and the date of first release, in its running header ("Version 1.0.0" for "Release candidate 1.0.0"), and in its section "Release history". The tagged PDF has SHA-256 `f638f5485fdcc247904f371dd96c51726d80624791c9a5bad0fd1b164f094453`, and `make paper` on the Zenodo archive reproduces it.
+Version 1.0.0: the tagged PDF has SHA-256 `f638f5485fdcc247904f371dd96c51726d80624791c9a5bad0fd1b164f094453`, and `make paper` on the Zenodo archive reproduces it.
+
+## Formal proofs in Lean
+
+The Lean 4 files are in [`lean/`](lean/), with Lean and Mathlib v4.36.0. The [README](README.md#formal-verification) says which results they cover and what they assume. GitHub Actions builds them on every push to `main`, `lean` or a `lean-*` branch that touches `lean/` ([workflow](.github/workflows/lean.yml)). The build fails on any warning, on `sorry`, `admit`, `native_decide` or a new axiom, and on any declaration listed in `lean/DiffMatAudit.lean` whose axioms go beyond `propext`, `Classical.choice` and `Quot.sound`.
+
+[`evidence/lean-axioms.txt`](evidence/lean-axioms.txt) is the axiom report of CI run [52440332744](https://github.com/jeff-kline/difference-matrices-large-groups/actions/runs/52440332744) on commit 7a9e76a, the tip of the branch `lean` that this version merges. The only later change in `lean/` is the version number in `lakefile.toml`. `make lean` repeats the build and compares the report. It was not run on the author's laptop.
