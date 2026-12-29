@@ -1,7 +1,9 @@
 import DiffMat
 
+#print axioms DiffMat.all_simple_indices
 #print axioms DiffMat.avg_const
 #print axioms DiffMat.avg_coordinate
+#print axioms DiffMat.avg_equiv
 #print axioms DiffMat.avg_other
 #print axioms DiffMat.avg_other_loss
 #print axioms DiffMat.avg_restore
@@ -10,6 +12,7 @@ import DiffMat
 #print axioms DiffMat.balance
 #print axioms DiffMat.balance_lists
 #print axioms DiffMat.balance_mask
+#print axioms DiffMat.banned_sum
 #print axioms DiffMat.blocks_correct
 #print axioms DiffMat.capacity
 #print axioms DiffMat.change_label
@@ -17,6 +20,9 @@ import DiffMat
 #print axioms DiffMat.charge_abelianization
 #print axioms DiffMat.codegree_bound
 #print axioms DiffMat.complement_index
+#print axioms DiffMat.constant_compatible
+#print axioms DiffMat.constant_fraction
+#print axioms DiffMat.constant_index
 #print axioms DiffMat.copies_index
 #print axioms DiffMat.correction_bijective
 #print axioms DiffMat.correction_bound
@@ -30,9 +36,12 @@ import DiffMat
 #print axioms DiffMat.edge_ne
 #print axioms DiffMat.empty_index
 #print axioms DiffMat.even_sum_exponents
+#print axioms DiffMat.even_tail
 #print axioms DiffMat.exists_index
 #print axioms DiffMat.extend_partial
+#print axioms DiffMat.extend_two
 #print axioms DiffMat.fiber_count
+#print axioms DiffMat.fiber_sum
 #print axioms DiffMat.full_index
 #print axioms DiffMat.hall_paige_iff
 #print axioms DiffMat.image_product
@@ -44,9 +53,12 @@ import DiffMat
 #print axioms DiffMat.label_normalize
 #print axioms DiffMat.label_reverse
 #print axioms DiffMat.label_shift
+#print axioms DiffMat.label_split
 #print axioms DiffMat.label_twist
 #print axioms DiffMat.largest_two_power
 #print axioms DiffMat.latin
+#print axioms DiffMat.lift_ban
+#print axioms DiffMat.lift_ban_fraction
 #print axioms DiffMat.loss_from_bans
 #print axioms DiffMat.loss_small
 #print axioms DiffMat.mask_error
@@ -55,6 +67,7 @@ import DiffMat
 #print axioms DiffMat.normCol_eq_iff
 #print axioms DiffMat.norm_read
 #print axioms DiffMat.norm_shift
+#print axioms DiffMat.one_avoiding
 #print axioms DiffMat.one_label_bijective
 #print axioms DiffMat.one_simple
 #print axioms DiffMat.orthogonal
@@ -75,7 +88,9 @@ import DiffMat
 #print axioms DiffMat.product_trivial_of_odd
 #print axioms DiffMat.project_one
 #print axioms DiffMat.projection_simple
+#print axioms DiffMat.read_first
 #print axioms DiffMat.read_norm
+#print axioms DiffMat.read_second
 #print axioms DiffMat.repeated_spectrum
 #print axioms DiffMat.repeated_sylow
 #print axioms DiffMat.residual_coherent
@@ -90,6 +105,8 @@ import DiffMat
 #print axioms DiffMat.shift_card
 #print axioms DiffMat.shift_partition
 #print axioms DiffMat.shifted_bijective
+#print axioms DiffMat.simple_middle
+#print axioms DiffMat.simple_necessary
 #print axioms DiffMat.simple_projection
 #print axioms DiffMat.simple_spectrum
 #print axioms DiffMat.simple_sylow
@@ -106,3 +123,4 @@ import DiffMat
 #print axioms DiffMat.target_retained
 #print axioms DiffMat.twist_inverse
 #print axioms DiffMat.uniform_fibers
+#print axioms DiffMat.union_index
