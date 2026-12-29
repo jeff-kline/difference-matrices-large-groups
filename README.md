@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status: v1.0.0 release candidate, December 29, 2026.** It has no DOI yet. Process-separated AI reviews have checked the proofs; no independent human expert has examined them, and this is not peer review. The [review record](audit/README.md) lists what each review covered and found. [Read the paper (PDF)](paper/main.pdf).
+**Status: version 1.0.0 admitted 2026-12-29 (UTC).** Tag [`v1.0.0`](https://github.com/jeff-kline/difference-matrices-large-groups/releases/tag/v1.0.0), version DOI [10.5281/zenodo.25736113](https://doi.org/10.5281/zenodo.25736113), all versions [10.5281/zenodo.25736112](https://doi.org/10.5281/zenodo.25736112). The proofs were checked by process-separated AI reviews; no independent human expert has examined them. Admission is a release decision, not peer review. [Read the paper (PDF)](paper/main.pdf) · [Review record](audit/README.md) · [Release record](ADMISSION.md)
 
 Write $k$ elements of a finite group $G$ in each column of an array, and for each pair of rows record the quotient of the two entries in every column. The array is a difference matrix of index $t$ if every pair of rows gives every group element exactly $t$ times. With three rows and $t=1$, existence is the Hall–Paige problem, posed in 1955 and since solved: such an array exists exactly when the Sylow $2$-subgroups of $G$ are trivial or noncyclic.
 
@@ -49,6 +49,10 @@ Three fresh Codex examiners each attacked the statements and then read one part 
 ## Paper
 
 The paper is [`paper/main.pdf`](paper/main.pdf), built from [`paper/main.tex`](paper/main.tex) with `make paper`. [VERIFICATION.md](VERIFICATION.md) gives the build and the recorded hash.
+
+## Citation
+
+Jeffery Kline, *Difference matrices of every index over large finite groups*, version 1.0.0, 2026, [doi:10.5281/zenodo.25736113](https://doi.org/10.5281/zenodo.25736113). All versions: [doi:10.5281/zenodo.25736112](https://doi.org/10.5281/zenodo.25736112). See the [citation metadata](CITATION.cff) and [correction policy](CORRECTIONS.md).
 
 ## License
 

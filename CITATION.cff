@@ -8,6 +8,15 @@ authors:
   - family-names: Kline
     given-names: Jeffery
 license: GPL-3.0-only
+date-released: 2026-12-29
+doi: "10.5281/zenodo.25736113"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25736113"
+    description: "Version 1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25736112"
+    description: "All versions"
 keywords:
   - difference matrices
   - Hall-Paige conjecture
