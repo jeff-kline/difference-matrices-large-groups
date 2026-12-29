@@ -11,11 +11,11 @@ This folder holds the reviews that bear on the paper. All of them are process-se
 | [`reviews/codex-claims-final.md`](reviews/codex-claims-final.md) | fresh Codex examiner | claims and credits in the paper, README and records, at commit 0fc5f7d; not proofs | PARTIAL: three required fixes and some optional ones | all applied afterwards |
 | [`inputs/exchange/claude-replies-excerpt.md`](inputs/exchange/claude-replies-excerpt.md) | Claude, informed collaborator | short checks of single steps; in reply 001 the merger, for four rows and full lists | no break found; several repairs suggested | see the replies. These are a collaborator's checks, not examinations |
 
-The three section examiners first read the earlier text in [`inputs/reviewed-source-first/`](inputs/reviewed-source-first/) and then only the revised passages (the `-delta` files). The end-to-end examiner read the revised text in [`inputs/reviewed-source/`](inputs/reviewed-source/). The theorem numbers of the revised text agree with the paper. Section numbers in the paper are higher by one, because an introduction was added.
+The three section examiners read their assigned parts of the earlier text in [`inputs/reviewed-source-first/`](inputs/reviewed-source-first/). Two of them rechecked selected revised passages, as recorded in `index-delta.md` and `count-delta.md`. The end-to-end examiner read the revised text in [`inputs/reviewed-source/`](inputs/reviewed-source/). The theorem numbers of the revised text agree with the paper. Section numbers in the paper are higher by one, because an introduction was added.
 
 [`inputs/PRIORITY-klp-overlap.md`](inputs/PRIORITY-klp-overlap.md) records the comparison with Kuperberg, Lovett and Peled.
 
-## Not covered by any examiner
+## Limits of the proof examinations
 
 - The passages written or changed after the end-to-end reading, listed next. They had a claims check only, not a proof check; Codex, as a collaborator, also checked the translation argument.
 - The bibliography and priority.
